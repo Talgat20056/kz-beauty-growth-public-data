@@ -164,7 +164,7 @@ def build() -> Path:
     finding_slide(prs, 5, "Makeup imports grew fastest; brand-level test still to run", "Not testable yet",
                   "H1 · Brand × category",
                   ["Makeup imports +29.7%/yr vs hair +24.4% and skin care +23.0% (2021–25, US$) [calc]",
-                   "Lip make-up +43%/yr, eye make-up +35%/yr [calc]",
+                   "Lip make-up +43.2%/yr, eye make-up +34.5%/yr [calc]",
                    "Imports ≠ retail sales; hair colour can't be isolated",
                    "Next: Google Trends capture ratio for each brand vs its core category"],
                   "h1_context_category_growth.png",

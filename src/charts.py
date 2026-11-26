@@ -173,7 +173,7 @@ def chart_categories() -> None:
                      "Hair colour sits inside 'Other hair preparations' and cannot be isolated.", size=(9, 5.4))
     bars = ax.barh(g.label, g.cagr_2021_2025_pct, color=[GROUP_COLOR[x] for x in g.group], height=0.6)
     for b, v, a, z in zip(bars, g.cagr_2021_2025_pct, g.value_2021_usd_m, g.value_2025_usd_m):
-        ax.text(v + 0.8, b.get_y() + b.get_height() / 2, f"{v:.0f}%/yr  (US${a:.0f}m → {z:.0f}m)",
+        ax.text(v + 0.8, b.get_y() + b.get_height() / 2, f"{v:.1f}%/yr  (US${a:.0f}m → {z:.0f}m)",
                 va="center", color=INK, fontsize=9)
     ax.set_xlim(0, 62)
     ax.grid(axis="y", visible=False)

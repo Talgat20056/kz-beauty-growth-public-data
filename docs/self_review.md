@@ -1,0 +1,43 @@
+# Gate 5 self-review (2026-11-27)
+
+Every number in `outputs/findings.md`, `README.md` and the deck, traced to its source. "Re-checked" means `src/analysis.py` was re-run, or the number was recomputed by hand from the cited figures, on 2026-11-27.
+
+## Number trace
+
+| Number (as stated) | Tag | Source / derivation | Re-checked |
+|---|---|---|---|
+| Online share of retail 12.5% (2022), 14.3% (2025); +1.8 pts | data / calc | stat.gov.kz publication 488906, Table 1 (published 25 May 2026) → `data/clean/statkz_ecommerce.csv` | ✅ matches the publication text (validation report) |
+| Marketplace average check KZT 19.6k → 18.4k, −6% | data / calc | PwC 6M2025 RU PDF p. 12 → `manual_figures.csv`; 18.4/19.6 − 1 = −6.1% | ✅ |
+| Online-store average check KZT 32.1k → 37.7k, +17% | data / calc | PwC 6M2025 RU PDF p. 12; 37.7/32.1 − 1 = +17.4% | ✅ |
+| Marketplaces 92% of e-commerce value | data | PwC 6M2025 RU PDF p. 12–13 | ✅ |
+| Kaspi purchases +83%, GMV +16% | data | Kaspi 20-F FY2025 PDF p. 106 (purchases vs GMV) and p. 93 (GMV) | ✅ |
+| Kaspi value per purchase ≈ −37% | calc | 1.16/1.83 − 1 = −36.6% (`implied_value_per_purchase_change`, unit-tested) | ✅ |
+| "Purchases grew 5× faster" | calc | 83/16 = 5.2 | ✅ |
+| Lower-tier origin share 75.9% → 60.9% (−15.1 pts), HS 3304 | calc | UN Comtrade → `derived_h2_tier_shares.csv` | ✅ |
+| Lower-tier origin share 95.7% → 86.5% (−9.2 pts), HS 3305 | calc | same | ✅ |
+| France 7.1% → 14.6%; Russia 39.8% → 29.4% (HS 3304) | calc | UN Comtrade partner shares, 2019–21 vs 2023–25 | ✅ |
+| Makeup +29.7%/yr, hair +24.4%/yr, skin care +23.0%/yr (2021–25) | calc | UN Comtrade HS6, grouped (`HS6_GROUP` in `src/analysis.py`) | ✅ |
+| Lip make-up +43.2%/yr (US$7.2m → 30.3m); eye make-up +34.5%/yr (US$12.4m → 40.5m) | calc | `derived_hs6_growth.csv` | ✅ |
+| BusinesStat: 65 → 80 thousand t (+23%), hair care +33%, skin care +31% (2021–25, volume) | data | businesstat.ru news, 12 Mar 2026 (public summary) | ✅ quoted as published; method not reproducible |
+| KZT per US$ 425.9 (2021) → 521.0 (2025) | data | World Bank `PA.NUS.FCRF` → `data/clean/worldbank.csv` | ✅ |
+| L'Oréal CPD sales €16,089.7m, 36.5%, +3.5% LFL, +0.7% reported, 21.4% margin | data | L'Oréal 2025 URD, art. 40 and 45 (in `data_sources.md` only) | ✅ |
+| Group FX −3.6%, scope +0.9% | data | L'Oréal 2025 URD, art. 39 | ✅ |
+
+**No `[estimate]` numbers are used** in the findings, README or deck.
+
+## Unverified or skipped
+
+1. **H1 not tested:** Google Trends exports were not collected (manual-only method; gap G10).
+2. **H2's optional CPI test was skipped:** the stat.gov.kz personal-care CPI series was not located (G11).
+3. **No beauty category split** exists in the Kaspi 20-F or either PwC report (G5, G12). The beauty link in Finding 1 is an inference.
+4. **Comtrade 2025 figures** are first-release and may be revised.
+5. **The World Bank 2025 values** (GDP per capita, population, exchange rate) are the latest WDI release and were used only for context, not in any verdict.
+6. **Deck visual QA** was done on QuickLook previews (LibreOffice and Node aren't installed). Fonts in the preview are substituted, so open the deck once in PowerPoint to confirm the layout.
+7. **The chart palette validator** (needs Node) could not run. The charts use the reference palette's documented, colour-vision-checked slots, and every value is labelled directly.
+
+## Pre-publish audit (local only; nothing pushed)
+
+- **Personal data:** tracked files and full history grepped for personal names and emails, local paths, target-company or role wording, CV or coaching wording, and secrets. Only matches: the approved GitHub handle in deck metadata, and the word "interviews" in G8 (consumer research). ✅
+- **File metadata:** pptx creator and last-modified-by = `Talgat20056`; Company and Manager empty. PNGs carry only DPI metadata, no author or software tags. ✅
+- **Git-ignored:** `.env`, `data/raw/`, `data/interim/`, `private/`, `*.pdf` and `.venv/` are all ignored; none are tracked. ✅
+- **Commits:** all authored and committed by `Talgat20056 <63348753+Talgat20056@users.noreply.github.com>`, with no co-author trailers. ✅
