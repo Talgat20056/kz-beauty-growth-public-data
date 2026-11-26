@@ -1,0 +1,10 @@
+# private notes, never committed
+private/
+
+# raw data (licence-dependent; see docs/data_sources.md)
+data/raw/
+
+.env
+.DS_Store
+__pycache__/
+.venv/
