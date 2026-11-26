@@ -139,3 +139,24 @@ Category growth is cross-checked with Comtrade import value by HS subheading (20
 ## Open item before Gate 2
 
 - **L'Oréal Paris core category for H1:** choose shampoo or hair dye.
+
+---
+
+## Gate 3 verdicts (2026-11-27)
+
+All numbers come from `outputs/analysis_results.json` and `data/clean/derived_*.csv` (produced by `src/analysis.py`).
+
+| | Verdict | Evidence (tag, source) |
+|--|--|--|
+| **H1** Brand × category | **Not testable with available data** | The Google Trends exports were not collected (manual-only method; `data_gaps.md` G10). *Context only:* Kazakhstan's makeup imports grew 29.7%/yr in 2021–25, vs hair care 24.4%/yr and skin care 23.0%/yr `[calc]`, UN Comtrade (retrieved 2026-11-27). Lip make-up grew +43.2%/yr and eye make-up +34.5%/yr `[calc]` |
+| **H2** Trading down | **Killed** | Share of import value from below-median US$/kg origins: **HS 3304: 75.9% → 60.9% (−15.1 pts)**; **HS 3305: 95.7% → 86.5% (−9.2 pts)**, comparing 2019–21 with 2023–25 `[calc]`, UN Comtrade. Both exceed the −5 pt kill threshold. **Robustness:** all 4 sensitivity variants also give "killed". With the value-weighted median cut-off the moves are −5.4 pts (3304) and −0.1 pts (3305), so neither code shifted toward lower tiers (`derived_h2_sensitivity.csv`) |
+| **H3** Channel | **Confirmed** | E-commerce share of retail: 12.5% (2022) → 14.3% (2025), **+1.8 pts** `[data]`, stat.gov.kz (published 2026-05-25). Marketplace average check: KZT 19.6k → 18.4k, **−6.1%**, H1 2024 → H1 2025 (`[data]` PwC 6M2025 p. 12; change `[calc]`). Kaspi value per purchase: **≈ −37%** in 2025 `[calc]` from Kaspi 20-F (+16% GMV, +83% purchases, PDF p. 93/106) |
+
+**What the H2 kill means, and what it doesn't.** Kazakhstan's imports did **not** shift toward cheaper-per-kg origins. The mix moved toward higher-unit-value origins.
+
+In HS 3304, France's share rose from 7.1% to 14.6% and Russia's fell from 39.8% to 29.4% `[calc]`. Part of this may be supply chains being rerouted after 2022, rather than consumers trading up. The data cannot separate the two (`limitations.md`). So the evidence rules out trading down, but it does **not** prove premiumisation.
+
+**Day-1 answer, revised.**
+- "Haircare and skincare": not confirmed. Makeup imports grew fastest (context only).
+- "Mass price points": killed.
+- "Marketplaces as frequent, low-ticket purchases": confirmed for e-commerce overall; the beauty link is still an inference.

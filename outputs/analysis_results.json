@@ -1,0 +1,93 @@
+{
+  "base_years": [
+    2019,
+    2020,
+    2021
+  ],
+  "recent_years": [
+    2023,
+    2024,
+    2025
+  ],
+  "imports_cagr_2021_2025": {
+    "3304": 0.2203696066674079,
+    "3305": 0.24421094694509948
+  },
+  "imports_usd_m": {
+    "3304_2021": 149.1,
+    "3304_2025": 330.7,
+    "3305_2021": 88.8,
+    "3305_2025": 212.9
+  },
+  "h2": {
+    "change_pp": {
+      "3304": -15.062454754569607,
+      "3305": -9.218278856858035
+    },
+    "verdict": "killed",
+    "sensitivity_verdicts": {
+      "excluding Russia (EAEU survey-recorded flows)": "killed",
+      "partners with base imports > US$100k": "killed",
+      "pre-registered (all partners, simple median)": "killed",
+      "value-weighted median cut-off": "killed"
+    }
+  },
+  "h1_context_group_cagr_2021_2025": {
+    "Hair care": 0.24421094694509948,
+    "Makeup": 0.29657032503490677,
+    "Nails": -0.2753844517459223,
+    "Skin care": 0.229957307297199
+  },
+  "h1": {
+    "verdict": "not testable with available data",
+    "reason": "Google Trends exports not collected (manual-only method; see data_gaps.md G10)"
+  },
+  "h3": {
+    "ecom_share_2022": 12.5,
+    "ecom_share_2025": 14.3,
+    "share_change_pp": 1.8000000000000007,
+    "pwc_marketplace_aov_change_h1_2025": -0.061224489795918546,
+    "pwc_all_aov_change_h1_2025": -0.06372549019607832,
+    "kaspi_value_per_purchase_change_2025": -0.36612021857923505,
+    "verdict": "confirmed"
+  },
+  "macro": {
+    "KAZ": {
+      "gdp_pc_usd_latest": [
+        2025,
+        14692.1331757237
+      ],
+      "pop_latest": [
+        2025,
+        20843754.0
+      ]
+    },
+    "UZB": {
+      "gdp_pc_usd_latest": [
+        2025,
+        3968.2720079072
+      ],
+      "pop_latest": [
+        2025,
+        37053428.0
+      ]
+    },
+    "KGZ": {
+      "gdp_pc_usd_latest": [
+        2025,
+        3080.96893823359
+      ],
+      "pop_latest": [
+        2025,
+        7343064.0
+      ]
+    }
+  },
+  "kzt_per_usd": {
+    "2021": 425.9075,
+    "2022": 460.165,
+    "2023": 456.165,
+    "2024": 468.9625,
+    "2025": 521.035
+  }
+}
