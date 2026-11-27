@@ -176,8 +176,18 @@ def run() -> dict:
                                                               values="value_usd", aggfunc="sum")
     res["h1_context_group_cagr_2021_2025"] = {gname: cagr(r[2021], r[2025], 4) for gname, r in grp.iterrows()}
     g6.to_csv(CLEAN / "derived_hs6_growth.csv", index=False)
-    res["h1"] = {"verdict": "not testable with available data",
-                 "reason": "Google Trends exports not collected (manual-only method; see data_gaps.md G10)"}
+    from src import trends  # H1: Google Trends capture ratios (manual exports in data/raw/trends/)
+    if all((trends.TRENDS / f"{k}_{s}.csv").exists() for k in trends.PAIRS for s in ("ru", "lat")):
+        t = trends.run()
+        rows = [{"brand": trends.PAIRS[k], "spelling": s, **t[k][s], "brand_verdict": t[k]["verdict"],
+                 "source": "Data source: Google Trends (https://www.google.com/trends); Kazakhstan, weekly, "
+                           "exported 2026-11-27"}
+                for k in trends.PAIRS for s in ("ru", "lat")]
+        pd.DataFrame(rows).to_csv(CLEAN / "derived_h1_capture.csv", index=False)
+        res["h1"] = {"verdict": t["h1_verdict"], "brands": {k: t[k] for k in trends.PAIRS}}
+    else:
+        res["h1"] = {"verdict": "not testable with available data",
+                     "reason": "Google Trends exports missing (see data_gaps.md G10)"}
 
     # ---- H3 ----
     share = st[st.indicator == "ecom_share_of_retail"].set_index("year").value

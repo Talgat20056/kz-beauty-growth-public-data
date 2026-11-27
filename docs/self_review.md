@@ -1,4 +1,4 @@
-# Gate 5 self-review (2026-11-27)
+# Gate 5 self-review (2026-11-27; H1 rows added the same day after the Trends exports)
 
 Every number in `outputs/findings.md`, `README.md` and the deck, traced to its source. "Re-checked" means `src/analysis.py` was re-run, or the number was recomputed by hand from the cited figures, on 2026-11-27.
 
@@ -20,6 +20,11 @@ Every number in `outputs/findings.md`, `README.md` and the deck, traced to its s
 | Lip make-up +43.2%/yr (US$7.2m → 30.3m); eye make-up +34.5%/yr (US$12.4m → 40.5m) | calc | `derived_hs6_growth.csv` | ✅ |
 | BusinesStat: 65 → 80 thousand t (+23%), hair care +33%, skin care +31% (2021–25, volume) | data | businesstat.ru news, 12 Mar 2026 (public summary) | ✅ quoted as published; method not reproducible |
 | KZT per US$ 425.9 (2021) → 521.0 (2025) | data | World Bank `PA.NUS.FCRF` → `data/clean/worldbank.csv` | ✅ |
+| H1 capture ratio change 2022→2025 (RU terms): Garnier −39.6%, NYX −54.6%, Maybelline +34.7% | calc | Google Trends manual exports (27 Nov 2026) → `src/trends.py` (unit-tested) → `data/clean/derived_h1_capture.csv` | ✅ re-run 27 Nov 2026 |
+| Garnier R 1.73 → 1.05; NYX 0.22 → 0.10; Maybelline 0.15 → 0.20 | calc | same | ✅ |
+| Category avg index: micellar water 20.8 → 37.8; lipstick 55.2 → 57.1; mascara 46.7 → 48.7; hair dye 67.4 → 62.9 | calc | same (calendar-year means of the weekly index) | ✅ |
+| Zero-week shares: Garnier EN 98%, NYX EN 30.5%, L'Oréal Paris 99–100%, Maybelline EN 43% | calc | same; rule clarified before results (commit `5448c8b`) | ✅ |
+| NYX EN-pair R change −67.4% (reported, not counted) | calc | same | ✅ |
 | L'Oréal CPD sales €16,089.7m, 36.5%, +3.5% LFL, +0.7% reported, 21.4% margin | data | L'Oréal 2025 URD, art. 40 and 45 (in `data_sources.md` only) | ✅ |
 | Group FX −3.6%, scope +0.9% | data | L'Oréal 2025 URD, art. 39 | ✅ |
 
@@ -27,7 +32,9 @@ Every number in `outputs/findings.md`, `README.md` and the deck, traced to its s
 
 ## Unverified or skipped
 
-1. **H1 not tested:** Google Trends exports were not collected (manual-only method; gap G10).
+1. **H1 (updated 27 Nov 2026):** tested on the owner's manual exports; partially confirmed.
+   - Not covered: Cyrillic brand spellings (G13) and L'Oréal Paris, which had no usable signal (G14).
+   - Trends exports are not reproducible to the decimal: Google re-samples them, so a fresh export can differ slightly.
 2. **H2's optional CPI test was skipped:** the stat.gov.kz personal-care CPI series was not located (G11).
 3. **No beauty category split** exists in the Kaspi 20-F or either PwC report (G5, G12). The beauty link in Finding 1 is an inference.
 4. **Comtrade 2025 figures** are first-release and may be revised.

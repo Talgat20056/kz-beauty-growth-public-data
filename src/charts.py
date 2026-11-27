@@ -184,8 +184,48 @@ def chart_categories() -> None:
     _save(fig, "h1_context_category_growth.png")
 
 
+def chart_h1_capture() -> None:
+    f = CLEAN / "derived_h1_capture.csv"
+    if not f.exists():
+        return
+    d = pd.read_csv(f)
+    ru = d[d.spelling == "ru"].set_index("brand")
+    order = ["Maybelline New York", "Garnier", "NYX Professional Makeup", "L'Oréal Paris"]
+    cat = {"Garnier": "micellar water", "Maybelline New York": "mascara",
+           "NYX Professional Makeup": "lipstick", "L'Oréal Paris": "hair dye"}
+    fig, ax = _frame("Garnier and NYX lost search ground to their categories; Maybelline gained",
+                     "Change in capture ratio R = brand ÷ category search interest, 2022 → 2025 "
+                     "(Russian category terms, Kazakhstan)",
+                     "Data source: Google Trends (https://www.google.com/trends), Kazakhstan, weekly, 2022–2025, "
+                     "exported 27 Nov 2026. R and its change are [calc].\nBrand and category in the same request. "
+                     "English-term pairs and L'Oréal Paris dropped under the pre-registered >30% zero-week rule.",
+                     size=(9, 5.2))
+    labels = [f"{b}\n(vs {cat[b]})" for b in order]
+    vals = [ru.loc[b, "r_change"] * 100 if ru.loc[b, "usable"] else 0 for b in order]
+    colors = [RED if v < 0 else BLUE for v in vals]
+    bars = ax.barh(labels, vals, color=colors, height=0.55)
+    for b, v, name in zip(bars, vals, order):
+        y = b.get_y() + b.get_height() / 2
+        if not ru.loc[name, "usable"]:
+            ax.text(1, y, "not testable: brand ~0 in 99% of weeks", va="center", color=INK2, fontsize=9)
+        else:
+            ax.text(v + (1.5 if v >= 0 else -1.5), y, f"{v:+.0f}%", va="center",
+                    ha="left" if v >= 0 else "right", color=INK, fontsize=11)
+    for x in (-20, -10):
+        ax.axvline(x, color=INK2, linewidth=0.8, linestyle=(0, (3, 3)))
+    ax.text(-21, 3.45, "confirm ≤ −20%", ha="right", fontsize=8, color=INK2)
+    ax.text(-9, 3.45, "partial ≤ −10%", ha="left", fontsize=8, color=INK2)
+    ax.axvline(0, color=INK2, linewidth=0.8)
+    ax.set_xlim(-70, 50)
+    ax.set_ylim(-0.6, 3.7)
+    ax.grid(axis="y", visible=False)
+    ax.grid(axis="x", color=GRID)
+    fig.subplots_adjust(left=0.27)
+    _save(fig, "h1_capture_ratio.png")
+
+
 def main() -> None:
-    for f in (chart_ecom_share, chart_aov, chart_kaspi, chart_h2_tiers, chart_h2_origins, chart_categories):
+    for f in (chart_ecom_share, chart_aov, chart_kaspi, chart_h2_tiers, chart_h2_origins, chart_categories, chart_h1_capture):
         f()
     print("charts:", sorted(p.name for p in CHARTS.glob("*.png")))
 

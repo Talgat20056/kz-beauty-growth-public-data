@@ -19,7 +19,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CHARTS, OUT = ROOT / "outputs" / "charts", ROOT / "outputs" / "deck"
 
 PLUM, ROSE, INK, INK2, PAPER, WHITE = "3B1F3A", "C9A0B8", "1A1A1A", "55525A", "F7F4F6", "FFFFFF"
-VERDICT_COLOR = {"Confirmed": "2E7D4F", "Killed": "B03A3A", "Not testable yet": "6B6870"}
+VERDICT_COLOR = {"Confirmed": "2E7D4F", "Killed": "B03A3A", "Not testable yet": "6B6870",
+                 "Partially confirmed": "B7791F"}
 HEAD, BODY = "Cambria", "Calibri"
 DISCLAIMER = ("Independent student analysis using public data. Not affiliated with or endorsed by L'Oréal, "
               "Kaspi.kz, PwC, BusinesStat or any retailer. Not investment advice.")
@@ -61,7 +62,7 @@ def footer(slide, n, dark=False):
 
 
 def pill(slide, x, y, label):
-    s = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(y), Inches(2.1), Inches(0.42))
+    s = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(y), Inches(2.6), Inches(0.42))
     s.name = f"Verdict {label}"
     s.fill.solid()
     s.fill.fore_color.rgb = rgb(VERDICT_COLOR[label])
@@ -86,10 +87,10 @@ def finding_slide(prs, n, ttl, verdict, hyp, bullets, chart, source):
     bg(s, WHITE)
     title(s, ttl)
     pill(s, 0.5, 1.45, verdict)
-    text(s, 2.8, 1.5, 4.6, 0.4, hyp, size=13, color=INK2, name="Hypothesis label")
+    text(s, 3.3, 1.5, 4.1, 0.4, hyp, size=13, color=INK2, name="Hypothesis label")
     text(s, 0.5, 2.15, 4.9, 4.5, bullets, size=14, color=INK, name="Commentary")
     s.shapes.add_picture(str(CHARTS / chart), Inches(5.6), Inches(1.45), width=Inches(7.2))
-    text(s, 5.6, 5.75 if chart != "h1_context_category_growth.png" else 5.95, 7.2, 0.6, source, size=10,
+    text(s, 5.6, 5.75, 7.2, 0.6, source, size=10,
          color=INK2, name="Source note")
     footer(s, n)
     return s
@@ -118,14 +119,14 @@ def build() -> Path:
     # 2 executive summary
     s = prs.slides.add_slide(prs.slide_layouts[6])
     bg(s, WHITE)
-    title(s, "Win marketplaces, hold price, and look hardest at makeup")
+    title(s, "Win marketplaces, hold price, re-energise Garnier and NYX")
     cards = [
         ("Channel", "Confirmed", f"Online share of retail +{h3['share_change_pp']:.1f} pts (2022–25); marketplace "
          "check −6%; Kaspi value per purchase ≈ −37%", "Make replenishment products easy to re-buy on marketplaces"),
         ("Price tier", "Killed", f"Low-price import origins lost {abs(h2['3304']):.1f} pts (beauty & skin) and "
          f"{abs(h2['3305']):.1f} pts (hair) of share", "Don't use price cuts as the growth lever"),
-        ("Category / brand", "Not testable yet", "Makeup imports +29.7%/yr (2021–25); lip +43%/yr. Brand test "
-         "needs Google Trends exports", "Run the Trends test before committing brand investment"),
+        ("Brand × category", "Partially confirmed", "Search share vs own category, 2022–25: Garnier −40%, "
+         "NYX −55%, Maybelline +35%", "Re-energise Garnier micellar and NYX lip visibility"),
     ]
     for i, (head, verdict, num, act) in enumerate(cards):
         x = 0.5 + i * 4.2
@@ -161,14 +162,16 @@ def build() -> Path:
                    "So what: avoid price cuts; test smaller packs rather than lower price per ml"],
                   "h2_lower_tier_share.png",
                   "Source: UN Comtrade public API, Kazakhstan imports (CIF US$), retrieved 27 Nov 2026; shares [calc]")
-    finding_slide(prs, 5, "Makeup imports grew fastest; brand-level test still to run", "Not testable yet",
+    finding_slide(prs, 5, "Garnier and NYX are losing search ground in their categories", "Partially confirmed",
                   "H1 · Brand × category",
-                  ["Makeup imports +29.7%/yr vs hair +24.4% and skin care +23.0% (2021–25, US$) [calc]",
-                   "Lip make-up +43.2%/yr, eye make-up +34.5%/yr [calc]",
-                   "Imports ≠ retail sales; hair colour can't be isolated",
-                   "Next: Google Trends capture ratio for each brand vs its core category"],
-                  "h1_context_category_growth.png",
-                  "Source: UN Comtrade public API, HS 6-digit, retrieved 27 Nov 2026; CAGR [calc]")
+                  ["Brand ÷ category search, 2022→25: Garnier vs micellar water −39.6%; NYX vs lipstick "
+                   "−54.6% [calc]",
+                   "Maybelline vs mascara +34.7% (killed); L'Oréal Paris not testable (no search signal)",
+                   "Partial, not confirmed: only the Russian-term pairs passed the zero-week rule",
+                   "Context: makeup imports +29.7%/yr, the fastest category (2021–25) [calc]"],
+                  "h1_capture_ratio.png",
+                  "Data source: Google Trends (https://www.google.com/trends), Kazakhstan, weekly, exported "
+                  "27 Nov 2026; UN Comtrade (context)")
 
     # 6 limits
     s = prs.slides.add_slide(prs.slide_layouts[6])
@@ -178,7 +181,7 @@ def build() -> Path:
             ("Product-level prices, packs and reviews", "Not collected, by design (owner decision)"),
             ("Beauty's share of e-commerce", "No public category split (PwC, Kaspi 20-F checked)"),
             ("Retail price tiers", "Import US$/kg is only a rough proxy"),
-            ("Brand vs category search interest (H1)", "Needs a manual Google Trends export")]
+            ("Cyrillic brand spellings; L'Oréal Paris signal (H1)", "Only Latin brand names searched; L'Oréal Paris untestable")]
     for i, (a, b) in enumerate(rows):
         y = 1.6 + i * 1.0
         box = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.5), Inches(y), Inches(12.3), Inches(0.8))
@@ -194,7 +197,7 @@ def build() -> Path:
     s = prs.slides.add_slide(prs.slide_layouts[6])
     bg(s, PLUM)
     title(s, "Next steps to close the open questions", dark=True)
-    steps = ["1   Export the Google Trends data (about 30 minutes) and run the H1 capture-ratio test",
+    steps = ["1   Re-run H1 with Cyrillic brand spellings, and find a usable L'Oréal Paris signal",
              "2   Validate the beauty link to online with marketplace category data",
              "3   Test smaller packs vs lower prices in a controlled marketplace pilot",
              "4   Refresh with the 12M2025 PwC report and 2026 Comtrade data when published"]

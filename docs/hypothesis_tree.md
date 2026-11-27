@@ -153,7 +153,7 @@ All numbers come from `outputs/analysis_results.json` and `data/clean/derived_*.
 
 | | Verdict | Evidence (tag, source) |
 |--|--|--|
-| **H1** Brand × category | **Not testable with available data** | The Google Trends exports were not collected (manual-only method; `data_gaps.md` G10). *Context only:* Kazakhstan's makeup imports grew 29.7%/yr in 2021–25, vs hair care 24.4%/yr and skin care 23.0%/yr `[calc]`, UN Comtrade (retrieved 2026-11-27). Lip make-up grew +43.2%/yr and eye make-up +34.5%/yr `[calc]` |
+| **H1** Brand × category | **Partially confirmed** (updated 2026-11-27, after the owner's manual Trends exports) | Capture ratio R, 2022 → 2025, Russian category terms `[calc]` (Google Trends, Kazakhstan, weekly, exported 2026-11-27; `derived_h1_capture.csv`). **Garnier vs мицеллярная вода: −39.6%**, while category interest rose (avg index 20.8 → 37.8) → *partial*. **NYX vs помада: −54.6%**, category 55.2 → 57.1 → *partial*. **Maybelline vs тушь: +34.7%** → *killed*. **L'Oréal Paris vs краска для волос: not testable** (brand 0 in 208 of 210 weeks). Garnier and NYX are capped at partial because their English-term pairs failed the zero-week rule: Garnier 98% zero weeks; NYX 30.5%, just over the 30% limit (its R also fell, −67.4%). *Context:* makeup imports +29.7%/yr, hair care +24.4%/yr, skin care +23.0%/yr, 2021–25 `[calc]`, UN Comtrade |
 | **H2** Trading down | **Killed** | Share of import value from below-median US$/kg origins: **HS 3304: 75.9% → 60.9% (−15.1 pts)**; **HS 3305: 95.7% → 86.5% (−9.2 pts)**, comparing 2019–21 with 2023–25 `[calc]`, UN Comtrade. Both exceed the −5 pt kill threshold. **Robustness:** all 4 sensitivity variants also give "killed". With the value-weighted median cut-off the moves are −5.4 pts (3304) and −0.1 pts (3305), so neither code shifted toward lower tiers (`derived_h2_sensitivity.csv`) |
 | **H3** Channel | **Confirmed** | E-commerce share of retail: 12.5% (2022) → 14.3% (2025), **+1.8 pts** `[data]`, stat.gov.kz (published 2026-05-25). Marketplace average check: KZT 19.6k → 18.4k, **−6.1%**, H1 2024 → H1 2025 (`[data]` PwC 6M2025 p. 12; change `[calc]`). Kaspi value per purchase: **≈ −37%** in 2025 `[calc]` from Kaspi 20-F (+16% GMV, +83% purchases, PDF p. 93/106) |
 
@@ -163,5 +163,6 @@ In HS 3304, France's share rose from 7.1% to 14.6% and Russia's fell from 39.8% 
 
 **Day-1 answer, revised.**
 - "Haircare and skincare": not confirmed. Makeup imports grew fastest (context only).
+- "Brand focus where search lags its category": partially confirmed for **Garnier** (micellar water) and **NYX** (lipstick). Not true for Maybelline (mascara). Untestable for L'Oréal Paris.
 - "Mass price points": killed.
 - "Marketplaces as frequent, low-ticket purchases": confirmed for e-commerce overall; the beauty link is still an inference.

@@ -10,9 +10,9 @@ For L'Oréal's Consumer Products brands (L'Oréal Paris, Maybelline New York, Ga
 
 1. **Channel: win on marketplaces with replenishment purchases.** Online's share of retail is rising, and online baskets are getting smaller and more frequent. (H3, confirmed)
 2. **Price: don't lead with price cuts.** There is no evidence that Kazakhstan's beauty demand is trading down. The import mix moved *away* from low-price origins. (H2, killed)
-3. **Category: look hardest at makeup.** Lip and eye make-up were the fastest-growing beauty imports in 2021–25. This is context only; the brand-level test (H1) is still open.
+3. **Brand × category: re-energise Garnier in micellar water and NYX in lipstick.** Both brands lost search share against categories that held or grew. Maybelline gained in mascara. Makeup is also the fastest-growing beauty import. (H1, partially confirmed)
 
-**What remains open:** which brand to back. H1 needs Google Trends exports that have not been collected yet (see `docs/trends_export_protocol.md`).
+**What remains open:** L'Oréal Paris could not be tested (too little Latin-spelling search), and brand searches in Cyrillic spellings were not tested (`docs/data_gaps.md` G13–G14).
 
 ---
 
@@ -69,21 +69,33 @@ For L'Oréal's Consumer Products brands (L'Oréal Paris, Maybelline New York, Ga
 
 ---
 
-## Finding 3: makeup imports grew fastest (context; H1 not testable yet)
+## Finding 3: Garnier and NYX are losing search ground in their own categories (H1: partially confirmed)
 
-**Number**
-- Kazakhstan's makeup imports grew **29.7% a year** in 2021–25, vs hair care **24.4%** and skin care **23.0%** `[calc]` (US$, CIF).
-- Lip make-up grew **43.2% a year** (US$7.2m → 30.3m) and eye make-up **34.5%** (US$12.4m → 40.5m) `[calc]`.
-- Source: UN Comtrade, HS 6-digit subheadings, retrieved 27 Nov 2026 (`data/clean/derived_hs6_growth.csv`).
-- *Cross-check:* BusinesStat's public summary reports cosmetics sales volume up 23% in 2021–2025 (65 → 80 thousand tonnes), hair care +33% and skin care +31% (volume) `[data]` (https://businesstat.ru/news/cosmetic_kazakhstan1/, 12 Mar 2026). It gives no public makeup figure.
+**Number.** The capture ratio R is the brand's search interest divided by its category's, both from the same Google Trends request. Changes from 2022 to 2025, Kazakhstan, Russian category terms `[calc]`:
+
+| Brand vs core category | R 2022 → 2025 | Category interest (avg index) 2022 → 2025 | Brand verdict |
+|---|---|---|---|
+| **Garnier** vs мицеллярная вода (micellar water) | 1.73 → 1.05 (**−39.6%**) | 20.8 → 37.8 (rising) | Partial |
+| **NYX** vs помада (lipstick) | 0.22 → 0.10 (**−54.6%**) | 55.2 → 57.1 (flat or up) | Partial |
+| **Maybelline** vs тушь (mascara) | 0.15 → 0.20 (**+34.7%**) | 46.7 → 48.7 | Killed |
+| **L'Oréal Paris** vs краска для волос (hair dye) | — | 67.4 → 62.9 | Not testable (brand 0 in 208 of 210 weeks) |
+
+- Data source: Google Trends (https://www.google.com/trends), Kazakhstan, weekly, 2022–2025, exported 27 Nov 2026 (`data/clean/derived_h1_capture.csv`).
+- Garnier and NYX meet the pre-registered −20% "confirm" threshold on the Russian terms, but are capped at **partial**: their English-term pairs failed the zero-week rule (Garnier 98% zero weeks; NYX 30.5%, just over the 30% limit). NYX's English pair also fell (−67.4%), but it is not counted.
+- *Category context:* makeup imports grew **29.7% a year** in 2021–25, vs hair care **24.4%** and skin care **23.0%**. Lip make-up grew **43.2%** a year (US$7.2m → 30.3m) and eye make-up **34.5%** (US$12.4m → 40.5m) `[calc]` (UN Comtrade HS6, retrieved 27 Nov 2026).
+- *Cross-check:* BusinesStat's public summary reports cosmetics volume +23% (65 → 80 thousand tonnes) in 2021–2025, hair care +33% and skin care +31% `[data]` (https://businesstat.ru/news/cosmetic_kazakhstan1/, 12 Mar 2026).
 
 **So what**
-- Makeup is where import value is growing fastest. In the CPD portfolio that is Maybelline New York's and NYX Professional Makeup's home ground, plus L'Oréal Paris makeup.
-- *Caveats:* imports are not retail sales, US$ values include inflation and freight, and hair colour cannot be separated from other hair products. **H1, which would show whether a brand is under-capturing its category, is not testable yet.**
+- Interest in micellar water and lipstick in Kazakhstan held up or grew, but a shrinking share of it goes to Garnier and NYX by name. Demand exists that these brands are not capturing in search.
+- Maybelline is gaining in mascara, so the gap is brand-specific, not a general "makeup is weak" story.
+- *Caveats:* search interest is not sales. Brand searches cover the whole brand. Only Latin brand names were searched (`docs/limitations.md`).
 
 **Recommended action**
-- Run the Google Trends exports (about 30 minutes; protocol in `docs/trends_export_protocol.md`) to test H1 for Maybelline (mascara), NYX (lipstick), Garnier (micellar water) and L'Oréal Paris (hair dye) before committing brand investment.
+- Prioritise search and marketplace visibility for **Garnier micellar water** and **NYX lip products**: content, ratings, sponsored placement on marketplaces (links to Finding 1).
+- Before committing budget, re-run H1 with Cyrillic brand spellings (Гарньер, Никс) to rule out a spelling artefact (gap G13).
+- Treat Maybelline mascara as the internal benchmark for what "capturing the category" looks like.
 
+![Capture ratio](charts/h1_capture_ratio.png)
 ![Category growth](charts/h1_context_category_growth.png)
 
 ---
@@ -92,6 +104,6 @@ For L'Oréal's Consumer Products brands (L'Oréal Paris, Maybelline New York, Ga
 
 | Hypothesis | Verdict | Key number |
 |---|---|---|
-| H1 Brand × category capture | **Not testable with available data** | No Trends exports (gap G10) |
+| H1 Brand × category capture | **Partially confirmed** | R: Garnier −39.6%, NYX −54.6% (partial; one spelling usable); Maybelline +34.7% (killed); L'Oréal Paris not testable `[calc]` |
 | H2 Demand shifting to lower price tiers | **Killed** | Lower-tier origin share −15.1 pts (3304), −9.2 pts (3305) `[calc]` |
 | H3 Online growth driven by frequent, low-ticket purchases | **Confirmed** | Online share +1.8 pts `[data]`; average check −6% (PwC) `[data]`, ≈ −37% per purchase (Kaspi) `[calc]` |

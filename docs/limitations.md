@@ -5,7 +5,11 @@ What this public-data analysis **cannot** show, and how each limit affects the f
 ## Scope
 - **No L'Oréal Kazakhstan sales, brand sales or market shares.** No finding says which brand is winning or losing in Kazakhstan (G1, G2).
 - **No product-level (SKU) data.** By owner decision, no Kaspi product pages were collected, either automatically or by hand. Pack-price architecture and assortment gaps are therefore out of scope (G3, G4).
-- **H1 was not tested in this run.** The Google Trends exports are a manual step (G10). Until they exist, the brand dimension of the governing question is unanswered.
+- **H1 rests on search interest, not sales.**
+  - Brand searches cover all of a brand's products, not just the paired category.
+  - Trends values are relative (0–100 within each request).
+  - Only the Latin brand names were searched (G13). L'Oréal Paris was untestable (G14).
+  - Only the Russian-term pairs passed the zero-week rule. Garnier and NYX were therefore capped at "partial", because the result could not be shown for both spellings.
 
 ## UN Comtrade imports (H2, category context)
 - **Imports are not consumption.** They include distributor stock-building and re-exports (e.g. to Kyrgyzstan or Uzbekistan), and they exclude local production.

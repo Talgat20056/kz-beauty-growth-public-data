@@ -12,7 +12,7 @@ Where should L'Oréal's Consumer Products Division focus growth in Kazakhstan in
 |--|--|--|
 | **Channel** | Online's share of retail rose from 12.5% (2022) to 14.3% (2025). Marketplace baskets shrank 6%, and on Kaspi purchases grew 5× faster than sales value. → Win marketplaces with replenishment purchases. | H3 **confirmed** |
 | **Price tier** | Low-price import origins *lost* 15.1 pts (beauty and skin care) and 9.2 pts (hair) of import share. → No evidence of trading down; avoid price cuts as the growth lever. | H2 **killed** |
-| **Category / brand** | Makeup imports grew fastest (29.7% a year in 2021–25; lip make-up 43.2%). The brand test needs Google Trends exports that haven't been collected yet. | H1 **not testable yet** |
+| **Brand × category** | Brand ÷ category search interest, 2022→25: Garnier vs micellar water −39.6%, NYX vs lipstick −54.6%, Maybelline vs mascara +34.7%; L'Oréal Paris untestable. Makeup imports grew fastest (29.7% a year). → Re-energise Garnier micellar and NYX lip. | H1 **partially confirmed** |
 
 Full write-up: [`outputs/findings.md`](outputs/findings.md) · Deck: [`outputs/deck/`](outputs/deck/) · Charts: [`outputs/charts/`](outputs/charts/)
 
@@ -27,6 +27,7 @@ docs/validation_report.md Gate 2 data checks (row counts, missing values, totals
 src/acquire.py            downloads public data into data/raw/ (git-ignored)
 src/clean.py              tidy long tables -> data/clean/ (committed) and data/interim/ (git-ignored)
 src/validate.py           sanity checks -> docs/validation_report.md
+src/trends.py             H1 capture ratios from Google Trends exports
 src/analysis.py           hypothesis tests + sensitivity analysis -> outputs/analysis_results.json
 src/charts.py             charts with action titles and source footnotes
 src/deck.py               builds the summary deck (.pptx)
@@ -55,6 +56,6 @@ Every number is tagged **`[data]`** (taken directly from a source), **`[calc]`**
 | PwC Kazakhstan / Strategy&, e-commerce reports 12M2024 and 6M2025 | H3 | © PwC; headline figures cited with attribution; no charts reproduced | Hand-entered figures; PDFs not committed |
 | L'Oréal 2025 Universal Registration Document | Company context | loreal-finance.com terms: no reproduction of the site; individual figures cited with links | Hand-entered figures |
 | BusinesStat (public news summary only) | Cross-check | Paid report not used; public figures quoted with source | Hand-entered figures |
-| Google Trends | H1 (pending) | Manual CSV export; "Data source: Google Trends (https://www.google.com/trends)" | Not yet collected |
+| Google Trends (manual exports, 27 Nov 2026) | H1 | Manual CSV export from the web UI; "Data source: Google Trends (https://www.google.com/trends)" | Derived ratios (`data/clean/derived_h1_capture.csv`); raw exports git-ignored |
 
 Excluded sources and the reasons are in `docs/data_sources.md`: Kaspi product pages (owner decision), Mastercard study (personal-use terms), Wildberries (bot protection), retailer anecdotes (no method).
