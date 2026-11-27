@@ -60,6 +60,11 @@ Category growth is cross-checked with Comtrade import value by HS subheading (20
 - Low-volume terms return zeros, and NYX may be untestable. If a pair has more than 30% zero weeks, we drop it and report that.
 - Search interest is not sales.
 
+**Clarifications to H1's rules** (recorded 2026-11-27, before any H1 capture ratio or verdict was computed. Zero-week shares for the first five files had already been seen, while choosing the rule):
+- **Zero-week rule.** A week counts as zero if **either** the brand **or** the category value is 0. `<1` counts as 0. This is the conservative reading of "more than 30% of weeks are 0", chosen by the owner. The share is computed over all exported weeks (26 Dec 2021 – 28 Dec 2025, 210 weeks). A spelling with more than 30% zero weeks is dropped.
+- **A dropped spelling caps the brand at "partial".** If only one spelling is usable, the brand can be at most **partial**, because "holds with both spellings" cannot be shown. If neither spelling is usable, the brand is **not testable**.
+- **H1 overall.** H1 is **confirmed** if at least one brand is confirmed; **partially confirmed** if none is confirmed but at least one is partial; **killed** if every testable brand is killed; **not testable** if no brand is testable.
+
 ---
 
 ## H2: Price tier (redesigned)
