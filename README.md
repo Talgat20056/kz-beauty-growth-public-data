@@ -30,16 +30,17 @@ src/validate.py           sanity checks -> docs/validation_report.md
 src/trends.py             H1 capture ratios from Google Trends exports
 src/analysis.py           hypothesis tests + sensitivity analysis -> outputs/analysis_results.json
 src/charts.py             charts with action titles and source footnotes
-src/deck.py               builds the summary deck (.pptx)
+src/deck.py               builds the first generated draft deck (git-ignored); the shipped deck,
+                          outputs/deck/kz_beauty_growth_summary_v2.pptx, was redesigned by hand
 tests/                    unit tests for the cleaning and calculation functions
 ```
 
 Reproduce:
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install pandas matplotlib python-pptx openpyxl pytest requests tabulate
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m src.acquire && .venv/bin/python -m src.clean && .venv/bin/python -m src.validate
-.venv/bin/python -m src.analysis && .venv/bin/python -m src.charts && .venv/bin/python -m src.deck
+.venv/bin/python -m src.analysis && .venv/bin/python -m src.charts
 .venv/bin/python -m pytest -q
 ```
 

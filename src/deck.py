@@ -1,4 +1,5 @@
-"""Gate 4: 7-slide summary deck -> outputs/deck/kz_beauty_growth_summary.pptx
+"""Gate 4: first generated 7-slide draft -> outputs/deck/kz_beauty_growth_summary.pptx (git-ignored;
+superseded by the hand-redesigned outputs/deck/kz_beauty_growth_summary_v2.pptx)
 
 Same storyline as outputs/findings.md. Charts are the PNGs from src/charts.py.
 Run:  .venv/bin/python -m src.deck
