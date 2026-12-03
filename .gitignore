@@ -12,3 +12,6 @@ __pycache__/
 # third-party PDFs (copyright; never commit)
 *.pdf
 data/interim/
+
+# first generated deck draft (src/deck.py); superseded by the hand-redesigned v2
+outputs/deck/kz_beauty_growth_summary.pptx

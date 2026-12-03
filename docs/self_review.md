@@ -43,12 +43,13 @@ Every number in `outputs/findings.md`, `README.md` and the deck, traced to its s
 3. **No beauty category split** exists in the Kaspi 20-F or either PwC report (G5, G12). The beauty link in Finding 1 is an inference.
 4. **Comtrade 2025 figures** are first-release and may be revised.
 5. **The World Bank 2025 values** (GDP per capita, population, exchange rate) are the latest WDI release and were used only for context, not in any verdict.
-6. **Deck visual QA** was done on QuickLook previews (LibreOffice and Node aren't installed). Fonts in the preview are substituted, so open the deck once in PowerPoint to confirm the layout.
+6. **Deck.** Since 2026-12-03 the shipped deck is the owner's hand-redesigned `outputs/deck/kz_beauty_growth_summary_v2.pptx`; the first generated draft (`src/deck.py`) is git-ignored. Its chart data was checked against the analysis: Exhibit 1 matches stat.gov.kz exactly; Exhibit 2 bars are rounded to whole percentages (75.9 → 76, 60.9 → 61, 95.7 → 96, 86.5 → 86); Exhibit 3 shows Garnier's Latin-only change from the 27 Nov export (−39.6%) next to the Latin + Cyrillic change from the 3 Dec export (−54.0%); the same-export Latin-only figure is −35.4%.
 7. **The chart palette validator** (needs Node) could not run. The charts use the reference palette's documented, colour-vision-checked slots, and every value is labelled directly.
 
-## Pre-publish audit (local only; nothing pushed)
+## Pre-publish audit (re-run 2026-12-03 before the first push, to a private repo)
 
 - **Personal data:** tracked files and full history grepped for personal names and emails, local paths, target-company or role wording, CV or coaching wording, and secrets. Only matches: the approved GitHub handle in deck metadata, and the word "interviews" in G8 (consumer research). ✅
-- **File metadata:** pptx creator and last-modified-by = `Talgat20056`; Company and Manager empty. PNGs carry only DPI metadata, no author or software tags. ✅
+- **File metadata:** earlier generated decks: creator and last-modified-by = `Talgat20056`. **v2 deck (2026-12-03):** creator, last-modified-by and the slide-1 byline carry the owner's real name, **kept by owner's decision** for the private repo; title set to the neutral project title; subject and Company cleared (were PptxGenJS defaults). PNGs carry only DPI metadata, no author or software tags. ✅
+- **Disclaimer in the v2 deck:** a static (non-placeholder) text shape in slide layouts 2 and 3, which all 7 slides use, so it appears on every slide. ✅
 - **Git-ignored:** `.env`, `data/raw/`, `data/interim/`, `private/`, `*.pdf` and `.venv/` are all ignored; none are tracked. ✅
 - **Commits:** all authored and committed by `Talgat20056 <63348753+Talgat20056@users.noreply.github.com>`. Commits up to `d8bf118` have no co-author trailers; from 3 Dec 2026 (`33cba59` on) they carry a `Co-Authored-By: Claude` trailer, kept by owner's decision (2026-12-03). ✅
