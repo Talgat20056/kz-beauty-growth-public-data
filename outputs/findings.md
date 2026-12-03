@@ -1,6 +1,6 @@
 # Findings: where can mass-market beauty grow in Kazakhstan in 2027–2028?
 
-*Independent student analysis using public data only, as of 27 Nov 2026. Not affiliated with, commissioned or endorsed by L'Oréal, Kaspi.kz, PwC, BusinesStat or any retailer. Not investment advice.*
+*Independent student analysis using public data only, as of 27 Nov 2026; H1 robustness check added 3 Dec 2026. Not affiliated with, commissioned or endorsed by L'Oréal, Kaspi.kz, PwC, BusinesStat or any retailer. Not investment advice.*
 
 Tags: `[data]` = taken directly from a source · `[calc]` = derived by code (`src/analysis.py`) · `[estimate]` = depends on assumptions (none used in these findings).
 
@@ -10,9 +10,9 @@ For L'Oréal's Consumer Products brands (L'Oréal Paris, Maybelline New York, Ga
 
 1. **Channel: win on marketplaces with replenishment purchases.** Online's share of retail is rising, and online baskets are getting smaller and more frequent. (H3, confirmed)
 2. **Price: don't lead with price cuts.** There is no evidence that Kazakhstan's beauty demand is trading down. The import mix moved *away* from low-price origins. (H2, killed)
-3. **Brand × category: re-energise Garnier in micellar water and NYX in lipstick.** Both brands lost search share against categories that held or grew. Maybelline gained in mascara. Makeup is also the fastest-growing beauty import. (H1, partially confirmed)
+3. **Brand × category: re-energise Garnier in micellar water; NYX in lipstick is a weaker second candidate.** Both brands lost search share against categories that held or grew. Garnier's loss survives when its Cyrillic spellings are counted too. NYX's could not be checked that way. Makeup is also the fastest-growing beauty import. (H1, partially confirmed)
 
-**What remains open:** L'Oréal Paris could not be tested (too little Latin-spelling search), and brand searches in Cyrillic spellings were not tested (`docs/data_gaps.md` G13–G14).
+**What remains open:** L'Oréal Paris could not be tested under H1's rules (only an exploratory signal exists), and NYX's result could not be checked against Cyrillic spellings (`docs/data_gaps.md` G13–G14).
 
 ---
 
@@ -69,7 +69,7 @@ For L'Oréal's Consumer Products brands (L'Oréal Paris, Maybelline New York, Ga
 
 ---
 
-## Finding 3: Garnier and NYX are losing search ground in their own categories (H1: partially confirmed)
+## Finding 3: Garnier is losing search ground in micellar water, and NYX probably in lipstick (H1: partially confirmed)
 
 **Number.** The capture ratio R is the brand's search interest divided by its category's, both from the same Google Trends request. Changes from 2022 to 2025, Kazakhstan, Russian category terms `[calc]`:
 
@@ -85,15 +85,30 @@ For L'Oréal's Consumer Products brands (L'Oréal Paris, Maybelline New York, Ga
 - *Category context:* makeup imports grew **29.7% a year** in 2021–25, vs hair care **24.4%** and skin care **23.0%**. Lip make-up grew **43.2%** a year (US$7.2m → 30.3m) and eye make-up **34.5%** (US$12.4m → 40.5m) `[calc]` (UN Comtrade HS6, retrieved 27 Nov 2026).
 - *Cross-check:* BusinesStat's public summary reports cosmetics volume +23% (65 → 80 thousand tonnes) in 2021–2025, hair care +33% and skin care +31% `[data]` (https://businesstat.ru/news/cosmetic_kazakhstan1/, 12 Mar 2026).
 
+**Robustness check: Cyrillic brand spellings** (rule set before the export, commit `33cba59`; it can weaken or withdraw a result, never upgrade one). Each request had three terms: H1's Latin brand name, the local spellings joined into one term, and H1's Russian category term `[calc]`:
+
+| Brand | Local spellings added | R, Latin + local, 2022 → 2025 | Local share of brand searches 2022 → 2025 | Outcome |
+|---|---|---|---|---|
+| **Garnier** | Гарньер + Гарнье | 3.91 → 1.80 (**−54.0%**) | 58% → 41% | **Holds** |
+| **NYX** | Никс | — | — | **Not testable**: «Никс» searches are about a Twitch streamer and the New York Knicks, not the brand |
+| **Maybelline** | Мейбеллин + Мейбелин + Мэйбеллин | 0.21 → 0.18 (**−11.5%**) | 30% → 9% | **Conflicts** with the kill (narrowly); verdict unchanged |
+| **L'Oréal Paris** | Лореаль + Лореаль Париж + Loreal | 0.44 → 0.69 (**+57.1%**); category 67.2 → 61.7 | 99% → 99% | **Exploratory only** |
+
+- Data source: Google Trends (https://www.google.com/trends), Kazakhstan, weekly, 2022–2025, exported 3 Dec 2026 (`data/clean/derived_h1_robustness.csv`).
+- **Garnier is not a spelling artefact.** Searches did not move to Cyrillic; the Cyrillic share fell. The re-export reproduces H1 (Latin term alone −35.4% vs −39.6%).
+- **NYX stays unverified on this point.** The Latin re-export reproduces H1 (−51.1% vs −54.6%), but a shift to a Cyrillic spelling cannot be ruled out.
+- **Maybelline's gain is not robust.** The Latin term alone gave +16.1% in the re-export vs +34.7% in H1. That gap of 18.7 pts is above the 10-pt replication tolerance, so it is flagged as Trends sampling noise. Adding the Cyrillic spellings, whose searches fell, tips the ratio to −11.5%.
+- **L'Oréal Paris** is searched almost entirely as «Лореаль» / "Loreal", not "L'Oreal Paris", and that combined term gained on a shrinking hair-dye category. These terms also pick up group-level searches, and the rule was set after H1, so this cannot change H1's verdict.
+
 **So what**
-- Interest in micellar water and lipstick in Kazakhstan held up or grew, but a shrinking share of it goes to Garnier and NYX by name. Demand exists that these brands are not capturing in search.
-- Maybelline is gaining in mascara, so the gap is brand-specific, not a general "makeup is weak" story.
-- *Caveats:* search interest is not sales. Brand searches cover the whole brand. Only Latin brand names were searched (`docs/limitations.md`).
+- Interest in micellar water and lipstick in Kazakhstan held up or grew, but a shrinking share of it goes to Garnier and NYX by name. For Garnier this holds across spellings: demand exists that the brand is not capturing in search.
+- Maybelline in mascara is roughly flat once spellings and sampling noise are allowed for: neither losing clearly nor a clear benchmark.
+- *Caveats:* search interest is not sales. Brand searches cover the whole brand. Related queries were checked only for «Никс» (`docs/limitations.md`).
 
 **Recommended action**
-- Prioritise search and marketplace visibility for **Garnier micellar water** and **NYX lip products**: content, ratings, sponsored placement on marketplaces (links to Finding 1).
-- Before committing budget, re-run H1 with Cyrillic brand spellings (Гарньер, Никс) to rule out a spelling artefact (gap G13).
-- Treat Maybelline mascara as the internal benchmark for what "capturing the category" looks like.
+- Prioritise search and marketplace visibility for **Garnier micellar water**: content, ratings, sponsored placement on marketplaces (links to Finding 1).
+- Treat **NYX lip products** as a second candidate. Validate it with marketplace data before committing budget, because its spelling check was not possible.
+- Do not use Maybelline mascara as a benchmark. Its result moved between two exports of the same terms.
 
 ![Capture ratio](charts/h1_capture_ratio.png)
 ![Category growth](charts/h1_context_category_growth.png)
@@ -104,6 +119,6 @@ For L'Oréal's Consumer Products brands (L'Oréal Paris, Maybelline New York, Ga
 
 | Hypothesis | Verdict | Key number |
 |---|---|---|
-| H1 Brand × category capture | **Partially confirmed** | R: Garnier −39.6%, NYX −54.6% (partial; one spelling usable); Maybelline +34.7% (killed); L'Oréal Paris not testable `[calc]` |
+| H1 Brand × category capture | **Partially confirmed** | R: Garnier −39.6%, NYX −54.6% (partial; one spelling usable); Maybelline +34.7% (killed); L'Oréal Paris not testable `[calc]`. Cyrillic check: Garnier holds (−54.0%); NYX not testable; Maybelline conflicts (−11.5%) |
 | H2 Demand shifting to lower price tiers | **Killed** | Lower-tier origin share −15.1 pts (3304), −9.2 pts (3305) `[calc]` |
 | H3 Online growth driven by frequent, low-ticket purchases | **Confirmed** | Online share +1.8 pts `[data]`; average check −6% (PwC) `[data]`, ≈ −37% per purchase (Kaspi) `[calc]` |

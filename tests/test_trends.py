@@ -89,3 +89,11 @@ def test_robustness_outcome_rules():
     assert robustness_outcome("killed", _res(-0.12)) == "conflicts"
     assert robustness_outcome("not testable (too many zero weeks)", _res(-0.5)) == "exploratory"
     assert robustness_outcome("partial", _res(-0.5, usable=False)) == "not testable"
+
+
+def test_excluded_local_term_is_not_testable_and_keeps_only_latin_metrics():
+    from src.trends import exclude_local
+    r = exclude_local(robustness_result(read_trends_terms(THREE_TERMS, ["latin", "local", "category"])), "why")
+    assert not any("local" in k or "combined" in k for k in r)
+    assert "r_latin_change" in r
+    assert robustness_outcome("partial", r) == "not testable (local term contaminated)"

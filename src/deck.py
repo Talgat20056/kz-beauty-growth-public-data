@@ -113,20 +113,21 @@ def build() -> Path:
          bold=True, font=HEAD, color=WHITE, name="Title")
     text(s, 0.8, 3.9, 11.5, 0.9, "Brand, category, channel and price tier for L'Oréal's four global "
          "Consumer Products brands: a public-data analysis", size=18, color=ROSE, name="Subtitle")
-    text(s, 0.8, 5.2, 11.5, 0.4, "Data as of 27 November 2026", size=14, color=WHITE, name="Date")
+    text(s, 0.8, 5.2, 11.5, 0.4, "Data as of 27 November 2026; H1 robustness check 3 December 2026", size=14, color=WHITE, name="Date")
     footer(s, 1, dark=True)
 
     # 2 executive summary
     s = prs.slides.add_slide(prs.slide_layouts[6])
     bg(s, WHITE)
-    title(s, "Win marketplaces, hold price, re-energise Garnier and NYX")
+    title(s, "Win marketplaces, hold price, re-energise Garnier")
     cards = [
         ("Channel", "Confirmed", f"Online share of retail +{h3['share_change_pp']:.1f} pts (2022–25); marketplace "
          "check −6%; Kaspi value per purchase ≈ −37%", "Make replenishment products easy to re-buy on marketplaces"),
         ("Price tier", "Killed", f"Low-price import origins lost {abs(h2['3304']):.1f} pts (beauty & skin) and "
          f"{abs(h2['3305']):.1f} pts (hair) of share", "Don't use price cuts as the growth lever"),
-        ("Brand × category", "Partially confirmed", "Search share vs own category, 2022–25: Garnier −40%, "
-         "NYX −55%, Maybelline +35%", "Re-energise Garnier micellar and NYX lip visibility"),
+        ("Brand × category", "Partially confirmed", "Search share vs own category, 2022–25: Garnier −40% "
+         "(−54% incl. Cyrillic spellings), NYX −55% (spelling check not possible)",
+         "Re-energise Garnier micellar; validate NYX lip"),
     ]
     for i, (head, verdict, num, act) in enumerate(cards):
         x = 0.5 + i * 4.2
@@ -162,16 +163,17 @@ def build() -> Path:
                    "So what: avoid price cuts; test smaller packs rather than lower price per ml"],
                   "h2_lower_tier_share.png",
                   "Source: UN Comtrade public API, Kazakhstan imports (CIF US$), retrieved 27 Nov 2026; shares [calc]")
-    finding_slide(prs, 5, "Garnier and NYX are losing search ground in their categories", "Partially confirmed",
+    finding_slide(prs, 5, "Garnier is losing search ground in micellar water", "Partially confirmed",
                   "H1 · Brand × category",
                   ["Brand ÷ category search, 2022→25: Garnier vs micellar water −39.6%; NYX vs lipstick "
                    "−54.6% [calc]",
-                   "Maybelline vs mascara +34.7% (killed); L'Oréal Paris not testable (no search signal)",
-                   "Partial, not confirmed: only the Russian-term pairs passed the zero-week rule",
-                   "Context: makeup imports +29.7%/yr, the fastest category (2021–25) [calc]"],
+                   "With Cyrillic spellings added, Garnier still falls −54.0%: not a spelling artefact [calc]",
+                   "NYX: spelling check not possible («Никс» = a streamer and the Knicks). Maybelline: +34.7% "
+                   "(killed), but not robust",
+                   "Partial, not confirmed: only the Russian-term pairs passed the zero-week rule"],
                   "h1_capture_ratio.png",
                   "Data source: Google Trends (https://www.google.com/trends), Kazakhstan, weekly, exported "
-                  "27 Nov 2026; UN Comtrade (context)")
+                  "27 Nov and 3 Dec 2026; UN Comtrade (context)")
 
     # 6 limits
     s = prs.slides.add_slide(prs.slide_layouts[6])
@@ -181,7 +183,7 @@ def build() -> Path:
             ("Product-level prices, packs and reviews", "Not collected, by design (owner decision)"),
             ("Beauty's share of e-commerce", "No public category split (PwC, Kaspi 20-F checked)"),
             ("Retail price tiers", "Import US$/kg is only a rough proxy"),
-            ("Cyrillic brand spellings; L'Oréal Paris signal (H1)", "Only Latin brand names searched; L'Oréal Paris untestable")]
+            ("NYX spelling check; L'Oréal Paris (H1)", "«Никс» means other things; L'Oréal Paris exploratory")]
     for i, (a, b) in enumerate(rows):
         y = 1.6 + i * 1.0
         box = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.5), Inches(y), Inches(12.3), Inches(0.8))
@@ -197,7 +199,7 @@ def build() -> Path:
     s = prs.slides.add_slide(prs.slide_layouts[6])
     bg(s, PLUM)
     title(s, "Next steps to close the open questions", dark=True)
-    steps = ["1   Re-run H1 with Cyrillic brand spellings, and find a usable L'Oréal Paris signal",
+    steps = ["1   Validate Garnier micellar and NYX lip with marketplace search and sales data",
              "2   Validate the beauty link to online with marketplace category data",
              "3   Test smaller packs vs lower prices in a controlled marketplace pilot",
              "4   Refresh with the 12M2025 PwC report and 2026 Comtrade data when published"]

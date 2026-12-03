@@ -8,7 +8,10 @@ What this public-data analysis **cannot** show, and how each limit affects the f
 - **H1 rests on search interest, not sales.**
   - Brand searches cover all of a brand's products, not just the paired category.
   - Trends values are relative (0–100 within each request).
-  - Only the Latin brand names were searched (G13). L'Oréal Paris was untestable (G14).
+  - H1 itself searched only the Latin brand names. A robustness check with Cyrillic spellings (3 Dec 2026) was added afterwards: Garnier holds. NYX could not be checked, because «Никс» searches are about a Twitch streamer and the New York Knicks (G13). L'Oréal Paris has only an exploratory signal (G14).
+  - **Related queries were recorded only for «Никс».** For Гарньер + Гарнье, Мейбеллин + Мейбелин + Мэйбеллин and Лореаль + Лореаль Париж + Loreal, it was not checked that the searches are about the brand. Contamination there cannot be ruled out, though these spellings have no obvious other meaning.
+  - **Trends re-exports are sampled and can differ.** Maybelline's Latin-term ratio change was +34.7% in the first export and +16.1% in the second (same terms, one week apart). Garnier (4 pts) and NYX (3.5 pts) were within the 10-pt tolerance.
+  - «Лореаль» and "Loreal" also capture searches for the L'Oréal group and its other divisions.
   - Only the Russian-term pairs passed the zero-week rule. Garnier and NYX were therefore capped at "partial", because the result could not be shown for both spellings.
 
 ## UN Comtrade imports (H2, category context)

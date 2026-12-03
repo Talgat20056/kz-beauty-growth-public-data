@@ -202,3 +202,21 @@ In HS 3304, France's share rose from 7.1% to 14.6% and Russia's fell from 39.8% 
 - «Никс» is ambiguous (mythology, other products). The exporter notes the top *Related queries* for each local term in `EXPORT_LOG.txt`; if they are mostly not about the brand, that brand's result is labelled unreliable.
 - «Лореаль» and «Loreal» also capture group-level and other-division searches, not only L'Oréal Paris.
 - Summing two rounded 0–100 indices adds up to ±1 point of rounding per week.
+
+### Robustness results (run 2026-12-03, on the owner's manual exports of the same day)
+
+**Exclusion made before any ratio was computed.** The owner checked *Related queries* for «Никс» (Rising, KZ, 2022–25): «никс твич», «твич никс», «александр левин», «бруклин нетс нью йорк никс», «миа никс». These are a Twitch streamer and the New York Knicks, not the brand. The owner excluded the Cyrillic NYX term and set NYX's outcome to **not testable**. The rule above said "labelled unreliable"; excluding the term is stricter. Related queries were **not** recorded for the other three local terms (`limitations.md`).
+
+| Brand | H1 verdict | R_combined 2022 → 2025 `[calc]` | Local share | Replication (R_latin change: re-export vs H1) | Outcome |
+|---|---|---|---|---|---|
+| Garnier | partial | 3.91 → 1.80 (**−54.0%**); category 20.3 → 34.9 | 58% → 41% | −35.4% vs −39.6% (gap 4.1 pts) | **holds** |
+| NYX | partial | — («Никс» excluded) | — | −51.1% vs −54.6% (gap 3.5 pts) | **not testable** |
+| Maybelline | killed | 0.21 → 0.18 (**−11.5%**); category 48.0 → 50.1 | 30% → 9% | +16.1% vs +34.7% (gap 18.7 pts, **flagged**) | **conflicts** |
+| L'Oréal Paris | not testable | 0.44 → 0.69 (+57.1%); category 67.2 → 61.7 | 99% → 99% | — | **exploratory** |
+
+Source: Google Trends (https://www.google.com/trends), Kazakhstan, weekly, exported 2026-12-03; `data/clean/derived_h1_robustness.csv`.
+
+**Reading.**
+- Garnier's fall is **not a spelling artefact**. Its Cyrillic share fell, so searches did not move to Cyrillic.
+- Maybelline's conflict is narrow (−11.5% against a −10% line), and its Latin re-export moved by 18.7 pts. H1's "killed" stands, but Maybelline is no longer presented as a benchmark.
+- **H1 stays partially confirmed.** No verdict changes.

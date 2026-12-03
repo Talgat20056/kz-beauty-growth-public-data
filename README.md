@@ -12,7 +12,7 @@ Where should L'Oréal's Consumer Products Division focus growth in Kazakhstan in
 |--|--|--|
 | **Channel** | Online's share of retail rose from 12.5% (2022) to 14.3% (2025). Marketplace baskets shrank 6%, and on Kaspi purchases grew 5× faster than sales value. → Win marketplaces with replenishment purchases. | H3 **confirmed** |
 | **Price tier** | Low-price import origins *lost* 15.1 pts (beauty and skin care) and 9.2 pts (hair) of import share. → No evidence of trading down; avoid price cuts as the growth lever. | H2 **killed** |
-| **Brand × category** | Brand ÷ category search interest, 2022→25: Garnier vs micellar water −39.6%, NYX vs lipstick −54.6%, Maybelline vs mascara +34.7%; L'Oréal Paris untestable. Makeup imports grew fastest (29.7% a year). → Re-energise Garnier micellar and NYX lip. | H1 **partially confirmed** |
+| **Brand × category** | Brand ÷ category search interest, 2022→25: Garnier vs micellar water −39.6% (−54.0% with Cyrillic spellings added), NYX vs lipstick −54.6% (Cyrillic check not possible), Maybelline vs mascara +34.7% (not robust); L'Oréal Paris untestable. Makeup imports grew fastest (29.7% a year). → Re-energise Garnier micellar; validate NYX lip before committing budget. | H1 **partially confirmed** |
 
 Full write-up: [`outputs/findings.md`](outputs/findings.md) · Deck: [`outputs/deck/`](outputs/deck/) · Charts: [`outputs/charts/`](outputs/charts/)
 
@@ -56,6 +56,6 @@ Every number is tagged **`[data]`** (taken directly from a source), **`[calc]`**
 | PwC Kazakhstan / Strategy&, e-commerce reports 12M2024 and 6M2025 | H3 | © PwC; headline figures cited with attribution; no charts reproduced | Hand-entered figures; PDFs not committed |
 | L'Oréal 2025 Universal Registration Document | Company context | loreal-finance.com terms: no reproduction of the site; individual figures cited with links | Hand-entered figures |
 | BusinesStat (public news summary only) | Cross-check | Paid report not used; public figures quoted with source | Hand-entered figures |
-| Google Trends (manual exports, 27 Nov 2026) | H1 | Manual CSV export from the web UI; "Data source: Google Trends (https://www.google.com/trends)" | Derived ratios (`data/clean/derived_h1_capture.csv`); raw exports git-ignored |
+| Google Trends (manual exports, 27 Nov and 3 Dec 2026) | H1 and its robustness check | Manual CSV export from the web UI; "Data source: Google Trends (https://www.google.com/trends)" | Derived ratios (`data/clean/derived_h1_capture.csv`, `derived_h1_robustness.csv`); raw exports git-ignored |
 
 Excluded sources and the reasons are in `docs/data_sources.md`: Kaspi product pages (owner decision), Mastercard study (personal-use terms), Wildberries (bot protection), retailer anecdotes (no method).

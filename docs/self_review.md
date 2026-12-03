@@ -1,4 +1,4 @@
-# Gate 5 self-review (2026-11-27; H1 rows added the same day after the Trends exports)
+# Gate 5 self-review (2026-11-27; H1 rows added the same day after the Trends exports; H1 robustness rows added 2026-12-03)
 
 Every number in `outputs/findings.md`, `README.md` and the deck, traced to its source. "Re-checked" means `src/analysis.py` was re-run, or the number was recomputed by hand from the cited figures, on 2026-11-27.
 
@@ -25,6 +25,10 @@ Every number in `outputs/findings.md`, `README.md` and the deck, traced to its s
 | Category avg index: micellar water 20.8 → 37.8; lipstick 55.2 → 57.1; mascara 46.7 → 48.7; hair dye 67.4 → 62.9 | calc | same (calendar-year means of the weekly index) | ✅ |
 | Zero-week shares: Garnier EN 98%, NYX EN 30.5%, L'Oréal Paris 99–100%, Maybelline EN 43% | calc | same; rule clarified before results (commit `5448c8b`) | ✅ |
 | NYX EN-pair R change −67.4% (reported, not counted) | calc | same | ✅ |
+| Robustness, Latin + Cyrillic brand R 2022→25: Garnier 3.91 → 1.80 (−54.0%); Maybelline 0.21 → 0.18 (−11.5%); L'Oréal Paris 0.44 → 0.69 (+57.1%, exploratory) | calc | Google Trends manual exports (3 Dec 2026) → `src/trends.py --robustness` (unit-tested) → `data/clean/derived_h1_robustness.csv` | ✅ re-run 3 Dec 2026 |
+| Local-spelling share of brand searches: Garnier 58% → 41%; Maybelline 30% → 9%; L'Oréal Paris 99% → 99% | calc | same | ✅ |
+| Re-export replication (Latin term only): Garnier −35.4% vs −39.6%; NYX −51.1% vs −54.6%; Maybelline +16.1% vs +34.7% (flagged, gap 18.7 pts > 10-pt tolerance) | calc | same | ✅ |
+| Hair-dye category avg index in the robustness export: 67.2 → 61.7 | calc | same | ✅ |
 | L'Oréal CPD sales €16,089.7m, 36.5%, +3.5% LFL, +0.7% reported, 21.4% margin | data | L'Oréal 2025 URD, art. 40 and 45 (in `data_sources.md` only) | ✅ |
 | Group FX −3.6%, scope +0.9% | data | L'Oréal 2025 URD, art. 39 | ✅ |
 
@@ -33,7 +37,7 @@ Every number in `outputs/findings.md`, `README.md` and the deck, traced to its s
 ## Unverified or skipped
 
 1. **H1 (updated 27 Nov 2026):** tested on the owner's manual exports; partially confirmed.
-   - Not covered: Cyrillic brand spellings (G13) and L'Oréal Paris, which had no usable signal (G14).
+   - Cyrillic-spelling robustness check run on 3 Dec 2026 (rule committed before export, `33cba59`). Not covered: NYX («Никс» contaminated, owner's exclusion) and a clean L'Oréal Paris signal (G13, G14). Related queries were recorded only for «Никс».
    - Trends exports are not reproducible to the decimal: Google re-samples them, so a fresh export can differ slightly.
 2. **H2's optional CPI test was skipped:** the stat.gov.kz personal-care CPI series was not located (G11).
 3. **No beauty category split** exists in the Kaspi 20-F or either PwC report (G5, G12). The beauty link in Finding 1 is an inference.
@@ -47,4 +51,4 @@ Every number in `outputs/findings.md`, `README.md` and the deck, traced to its s
 - **Personal data:** tracked files and full history grepped for personal names and emails, local paths, target-company or role wording, CV or coaching wording, and secrets. Only matches: the approved GitHub handle in deck metadata, and the word "interviews" in G8 (consumer research). ✅
 - **File metadata:** pptx creator and last-modified-by = `Talgat20056`; Company and Manager empty. PNGs carry only DPI metadata, no author or software tags. ✅
 - **Git-ignored:** `.env`, `data/raw/`, `data/interim/`, `private/`, `*.pdf` and `.venv/` are all ignored; none are tracked. ✅
-- **Commits:** all authored and committed by `Talgat20056 <63348753+Talgat20056@users.noreply.github.com>`, with no co-author trailers. ✅
+- **Commits:** all authored and committed by `Talgat20056 <63348753+Talgat20056@users.noreply.github.com>`. Commits up to `d8bf118` have no co-author trailers; from 3 Dec 2026 (`33cba59` on) they carry a `Co-Authored-By: Claude` trailer. Decide before any push whether to keep it. ⚠️

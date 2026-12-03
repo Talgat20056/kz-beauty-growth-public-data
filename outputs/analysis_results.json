@@ -133,6 +133,112 @@
         },
         "verdict": "partial"
       }
+    },
+    "robustness_local_spellings": {
+      "garnier": {
+        "r_latin_2022": 1.6328273244781784,
+        "r_latin_2025": 1.054485415520088,
+        "r_latin_change": -0.35419661362105015,
+        "r_local_2022": 2.2789373814041745,
+        "r_local_2025": 0.7462850853054485,
+        "r_local_change": -0.6725293589042702,
+        "r_combined_2022": 3.9117647058823524,
+        "r_combined_2025": 1.8007705008255364,
+        "r_combined_change": -0.539652653924299,
+        "local_share_2022": 0.5825854959980598,
+        "local_share_2025": 0.41442542787286063,
+        "category_2022": 20.26923076923077,
+        "category_2025": 34.94230769230769,
+        "category_not_shrinking": true,
+        "zero_share": 0.12857142857142856,
+        "usable": true,
+        "terms": [
+          "Garnier",
+          "\u0413\u0430\u0440\u043d\u044c\u0435\u0440 + \u0413\u0430\u0440\u043d\u044c\u0435",
+          "\u043c\u0438\u0446\u0435\u043b\u043b\u044f\u0440\u043d\u0430\u044f \u0432\u043e\u0434\u0430"
+        ],
+        "h1_verdict": "partial",
+        "h1_r_change_ru": -0.3956259174002461,
+        "replication_gap": 0.04142930377919596,
+        "replication_flag": false,
+        "outcome": "holds"
+      },
+      "lorealparis": {
+        "r_latin_2022": 0.00457796852646638,
+        "r_latin_2025": 0.009045539613225203,
+        "r_latin_change": 0.9758850592638806,
+        "r_local_2022": 0.43690987124463515,
+        "r_local_2025": 0.6843418590143481,
+        "r_local_change": 0.5663227224984588,
+        "r_combined_2022": 0.44148783977110156,
+        "r_combined_2025": 0.6933873986275733,
+        "r_combined_change": 0.5705696423871476,
+        "local_share_2022": 0.9896305897602075,
+        "local_share_2025": 0.9869545659019343,
+        "category_2022": 67.21153846153847,
+        "category_2025": 61.65384615384615,
+        "category_not_shrinking": false,
+        "zero_share": 0.0,
+        "usable": true,
+        "terms": [
+          "L'Oreal Paris",
+          "\u041b\u043e\u0440\u0435\u0430\u043b\u044c + \u041b\u043e\u0440\u0435\u0430\u043b\u044c \u041f\u0430\u0440\u0438\u0436 + Loreal",
+          "\u043a\u0440\u0430\u0441\u043a\u0430 \u0434\u043b\u044f \u0432\u043e\u043b\u043e\u0441"
+        ],
+        "h1_verdict": "not testable (too many zero weeks)",
+        "h1_r_change_ru": NaN,
+        "replication_gap": NaN,
+        "replication_flag": false,
+        "outcome": "exploratory"
+      },
+      "maybelline": {
+        "r_latin_2022": 0.1434294871794872,
+        "r_latin_2025": 0.16647487533563482,
+        "r_latin_change": 0.16067399116688397,
+        "r_local_2022": 0.0625,
+        "r_local_2025": 0.01572688914461066,
+        "r_local_change": -0.7483697736862294,
+        "r_combined_2022": 0.2059294871794872,
+        "r_combined_2025": 0.1822017644802455,
+        "r_combined_change": -0.1152225600336717,
+        "local_share_2022": 0.3035019455252918,
+        "local_share_2025": 0.0863157894736842,
+        "category_2022": 48.0,
+        "category_2025": 50.13461538461539,
+        "category_not_shrinking": true,
+        "zero_share": 0.1523809523809524,
+        "usable": true,
+        "terms": [
+          "Maybelline",
+          "\u041c\u0435\u0439\u0431\u0435\u043b\u043b\u0438\u043d + \u041c\u0435\u0439\u0431\u0435\u043b\u0438\u043d + \u041c\u044d\u0439\u0431\u0435\u043b\u043b\u0438\u043d",
+          "\u0442\u0443\u0448\u044c"
+        ],
+        "h1_verdict": "killed",
+        "h1_r_change_ru": 0.3473143032535295,
+        "replication_gap": 0.18664031208664555,
+        "replication_flag": true,
+        "outcome": "conflicts"
+      },
+      "nyx": {
+        "r_latin_2022": 0.2431960921144452,
+        "r_latin_2025": 0.11882510013351134,
+        "r_latin_change": -0.5114020990205975,
+        "category_2022": 55.11538461538461,
+        "category_2025": 57.61538461538461,
+        "category_not_shrinking": true,
+        "usable": false,
+        "excluded_reason": "\u00ab\u041d\u0438\u043a\u0441\u00bb related queries are a Twitch streamer and the New York Knicks, not the brand",
+        "terms": [
+          "NYX",
+          "\u041d\u0438\u043a\u0441",
+          "\u043f\u043e\u043c\u0430\u0434\u0430"
+        ],
+        "h1_verdict": "partial",
+        "h1_r_change_ru": -0.5464112268939889,
+        "replication_gap": 0.03500912787339139,
+        "replication_flag": false,
+        "outcome": "not testable (local term contaminated)"
+      }
     }
   },
   "h3": {

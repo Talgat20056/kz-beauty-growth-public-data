@@ -112,6 +112,16 @@ LOCAL_TERMS = {
     "nyx": ("NYX", "Никс", "помада"),
 }
 REPLICATION_TOLERANCE = 0.10   # flag if new R_latin change differs from H1's by > 10 pts
+# Local terms whose Related queries show they are not about the brand (owner's decision, 2026-12-03,
+# made before any robustness ratio was computed; see data/raw/trends/EXPORT_LOG.txt).
+EXCLUDED_LOCAL = {"nyx": "«Никс» related queries are a Twitch streamer and the New York Knicks, not the brand"}
+
+
+def exclude_local(res: dict, reason: str) -> dict:
+    """Drop every local/combined metric; keep the Latin-term replication."""
+    kept = {k: v for k, v in res.items() if "local" not in k and "combined" not in k
+            and k not in ("zero_share", "usable")}
+    return {**kept, "usable": False, "excluded_reason": reason}
 
 
 def _year_mean(df: pd.DataFrame, col: str, year: int) -> float:
@@ -139,6 +149,8 @@ def robustness_outcome(h1_brand_verdict: str, res: dict) -> str:
     """Can weaken or withdraw an H1 result, never upgrade it (see hypothesis_tree.md)."""
     if h1_brand_verdict.startswith("not testable"):
         return "exploratory"
+    if "excluded_reason" in res:
+        return "not testable (local term contaminated)"
     if not res["usable"]:
         return "not testable"
     change = res["r_combined_change"]
@@ -160,6 +172,8 @@ def run_robustness() -> dict:
             out[key] = {"status": "export missing", "file": str(f.relative_to(ROOT)), "terms": terms}
             continue
         res = robustness_result(read_trends_terms(f, ["latin", "local", "category"]))
+        if key in EXCLUDED_LOCAL:
+            res = exclude_local(res, EXCLUDED_LOCAL[key])
         h1_ru = h1[key]["ru"]
         gap = abs(res["r_latin_change"] - h1_ru["r_change"]) if h1_ru and h1_ru["usable"] else float("nan")
         out[key] = {**res, "terms": terms, "h1_verdict": h1[key]["verdict"],

@@ -185,6 +185,14 @@ def run() -> dict:
                 for k in trends.PAIRS for s in ("ru", "lat")]
         pd.DataFrame(rows).to_csv(CLEAN / "derived_h1_capture.csv", index=False)
         res["h1"] = {"verdict": t["h1_verdict"], "brands": {k: t[k] for k in trends.PAIRS}}
+        # Robustness check: local brand spellings (rule committed 33cba59 before export; cannot upgrade verdicts)
+        rb = trends.run_robustness()
+        rb_rows = [{"brand": trends.PAIRS[k], **{c: v for c, v in r.items() if c != "terms"},
+                    "terms": " | ".join(r["terms"]),
+                    "source": "Data source: Google Trends (https://www.google.com/trends); Kazakhstan, weekly, "
+                              "exported 2026-12-03"} for k, r in rb.items()]
+        pd.DataFrame(rb_rows).to_csv(CLEAN / "derived_h1_robustness.csv", index=False)
+        res["h1"]["robustness_local_spellings"] = rb
     else:
         res["h1"] = {"verdict": "not testable with available data",
                      "reason": "Google Trends exports missing (see data_gaps.md G10)"}
