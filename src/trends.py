@@ -20,10 +20,10 @@ PAIRS = {"garnier": "Garnier", "lorealparis": "L'Oréal Paris", "maybelline": "M
 CONFIRM_DROP, PARTIAL_DROP, MAX_ZERO_SHARE = 0.20, 0.10, 0.30
 
 
-def read_trends_csv(path_or_text) -> pd.DataFrame:
-    """Parse a Trends 'Interest over time' CSV (old and new export layouts).
+def read_trends_terms(path_or_text, names: list[str]) -> pd.DataFrame:
+    """Parse a Trends 'Interest over time' CSV (old and new export layouts) with len(names) terms.
 
-    Returns columns: date, brand, category (in the order the terms appear: brand first).
+    Returns columns: date, *names (in the order the terms appear in the request).
     '<1' is treated as 0, as pre-registered.
     """
     text = Path(path_or_text).read_text(encoding="utf-8-sig") if isinstance(path_or_text, Path) else path_or_text
@@ -31,13 +31,18 @@ def read_trends_csv(path_or_text) -> pd.DataFrame:
     start = next(i for i, ln in enumerate(lines)
                  if ln.split(",")[0].strip().lower() in {"week", "day", "month", "time", "date"})
     df = pd.read_csv(io.StringIO("\n".join(lines[start:])))
-    if df.shape[1] != 3:
-        raise ValueError(f"expected 1 date + 2 term columns, got {list(df.columns)}")
-    df.columns = ["date", "brand", "category"]
-    for c in ("brand", "category"):
+    if df.shape[1] != len(names) + 1:
+        raise ValueError(f"expected 1 date + {len(names)} term columns, got {list(df.columns)}")
+    df.columns = ["date", *names]
+    for c in names:
         df[c] = pd.to_numeric(df[c].astype(str).str.replace("<1", "0", regex=False), errors="coerce")
     df["date"] = pd.to_datetime(df["date"])
     return df.dropna()
+
+
+def read_trends_csv(path_or_text) -> pd.DataFrame:
+    """H1 two-term export: columns date, brand, category (brand first)."""
+    return read_trends_terms(path_or_text, ["brand", "category"])
 
 
 def capture_ratio(df: pd.DataFrame, year: int) -> float:
@@ -97,8 +102,78 @@ def run() -> dict:
     return out
 
 
+# ---- Robustness check: local brand spellings (docs/hypothesis_tree.md, rule drafted 2026-12-03) ----
+# One request per brand: [H1's Latin brand term, local spellings joined with " + ", H1's Russian category term].
+ROBUST = TRENDS / "robustness"
+LOCAL_TERMS = {
+    "garnier": ("Garnier", "Гарньер + Гарнье", "мицеллярная вода"),
+    "lorealparis": ("L'Oreal Paris", "Лореаль + Лореаль Париж + Loreal", "краска для волос"),
+    "maybelline": ("Maybelline", "Мейбеллин + Мейбелин + Мэйбеллин", "тушь"),
+    "nyx": ("NYX", "Никс", "помада"),
+}
+REPLICATION_TOLERANCE = 0.10   # flag if new R_latin change differs from H1's by > 10 pts
+
+
+def _year_mean(df: pd.DataFrame, col: str, year: int) -> float:
+    return df.loc[df.date.dt.year == year, col].mean()
+
+
+def robustness_result(df: pd.DataFrame, y0: int = 2022, y1: int = 2025) -> dict:
+    """df columns: date, latin, local, category (one request, one scale)."""
+    df = df.assign(combined=df.latin + df.local)
+    out = {}
+    for col in ("latin", "local", "combined"):
+        r0, r1 = (_year_mean(df, col, y) / _year_mean(df, "category", y) for y in (y0, y1))
+        out[f"r_{col}_{y0}"], out[f"r_{col}_{y1}"] = r0, r1
+        out[f"r_{col}_change"] = r1 / r0 - 1 if r0 else float("nan")
+    for y in (y0, y1):
+        comb = _year_mean(df, "combined", y)
+        out[f"local_share_{y}"] = _year_mean(df, "local", y) / comb if comb else float("nan")
+    cat0, cat1 = _year_mean(df, "category", y0), _year_mean(df, "category", y1)
+    zs = float(((df.combined == 0) | (df.category == 0)).mean())
+    return {**out, "category_2022": cat0, "category_2025": cat1, "category_not_shrinking": bool(cat1 >= cat0),
+            "zero_share": zs, "usable": zs <= MAX_ZERO_SHARE}
+
+
+def robustness_outcome(h1_brand_verdict: str, res: dict) -> str:
+    """Can weaken or withdraw an H1 result, never upgrade it (see hypothesis_tree.md)."""
+    if h1_brand_verdict.startswith("not testable"):
+        return "exploratory"
+    if not res["usable"]:
+        return "not testable"
+    change = res["r_combined_change"]
+    if h1_brand_verdict == "killed":
+        return "conflicts" if change <= -PARTIAL_DROP else "kill holds"
+    if change <= -CONFIRM_DROP and res["category_not_shrinking"]:
+        return "holds"
+    if change <= -PARTIAL_DROP:
+        return "weakened"
+    return "fails"
+
+
+def run_robustness() -> dict:
+    h1 = run()
+    out = {}
+    for key, terms in LOCAL_TERMS.items():
+        f = ROBUST / f"{key}_local.csv"
+        if not f.exists():
+            out[key] = {"status": "export missing", "file": str(f.relative_to(ROOT)), "terms": terms}
+            continue
+        res = robustness_result(read_trends_terms(f, ["latin", "local", "category"]))
+        h1_ru = h1[key]["ru"]
+        gap = abs(res["r_latin_change"] - h1_ru["r_change"]) if h1_ru and h1_ru["usable"] else float("nan")
+        out[key] = {**res, "terms": terms, "h1_verdict": h1[key]["verdict"],
+                    "h1_r_change_ru": h1_ru["r_change"] if h1_ru else float("nan"),
+                    "replication_gap": gap, "replication_flag": bool(gap > REPLICATION_TOLERANCE),
+                    "outcome": robustness_outcome(h1[key]["verdict"], res)}
+    return out
+
+
 if __name__ == "__main__":
+    import sys
+
     missing = [f"{k}_{s}.csv" for k in PAIRS for s in ("ru", "lat") if not (TRENDS / f"{k}_{s}.csv").exists()]
     if missing:
         raise SystemExit(f"Missing Trends exports in {TRENDS}: {missing}")
-    print(json.dumps(run(), indent=2, default=float))
+    print(json.dumps(run_robustness() if "--robustness" in sys.argv else run(), indent=2, default=float,
+                     ensure_ascii=False))

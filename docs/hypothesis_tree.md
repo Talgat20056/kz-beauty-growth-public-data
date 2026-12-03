@@ -166,3 +166,39 @@ In HS 3304, France's share rose from 7.1% to 14.6% and Russia's fell from 39.8% 
 - "Brand focus where search lags its category": partially confirmed for **Garnier** (micellar water) and **NYX** (lipstick). Not true for Maybelline (mascara). Untestable for L'Oréal Paris.
 - "Mass price points": killed.
 - "Marketplaces as frequent, low-ticket purchases": confirmed for e-commerce overall; the beauty link is still an inference.
+
+---
+
+## H1 robustness check: local brand spellings (rule drafted 2026-12-03, before any export)
+
+**Why.** H1 used the Latin brand name only, as pre-registered. If shoppers in Kazakhstan increasingly type a brand in Cyrillic (Гарньер rather than Garnier), a falling Latin-brand capture ratio could be a **spelling shift**, not lost demand. This check tests that before the Garnier and NYX recommendation is presented.
+
+**Request** (one CSV per brand, three terms in the **same** request, so all share one scale; see `trends_export_protocol.md`):
+1. the original Latin brand term, exactly as in H1 (replication);
+2. the local spellings, joined with `+` so Google Trends sums them into one term;
+3. the Russian category term used in H1.
+
+**Measures** (calendar-year means, 2022 vs 2025, as in H1) `[calc]`:
+- **R_combined** = mean(Latin + local brand) ÷ mean(category). This is the decision metric.
+- R_local and R_latin, reported alongside.
+- **Local share** = local ÷ (Latin + local) brand interest, 2022 and 2025. This shows directly whether searches moved between spellings.
+
+**Usability.** The H1 zero-week rule applies to the combined brand series: a week is zero if the combined brand **or** the category is 0; more than 30% zero weeks → not testable.
+
+**Rule.** The check can **weaken or withdraw** a result. It cannot upgrade a verdict, because it was designed after the H1 results were seen. The H1 verdicts in the Gate 3 table stand as recorded.
+
+| Brand (H1 verdict) | Outcome | Condition on R_combined, 2022 → 2025 | Consequence |
+|---|---|---|---|
+| Garnier, NYX (partial) | **holds** | falls ≥ 20% and category not shrinking | Recommendation presented as is; verdict stays partial |
+| | **weakened** | falls 10–20%, or falls ≥ 20% while the category shrinks | Presented with an explicit caveat |
+| | **fails** | falls < 10%, or rises | Brand recommendation withdrawn: the fall was a spelling shift |
+| Maybelline (killed) | **kill holds** | does not fall by ≥ 10% | No change |
+| | **conflicts** | falls ≥ 10% | Reported as a conflict; verdict unchanged |
+| L'Oréal Paris (not testable) | **exploratory** | R_combined reported if usable | Cannot change H1's verdict; labelled exploratory |
+
+**Replication flag.** Google Trends samples its data, so a re-export can differ from the first one. If the new R_latin change differs from H1's by more than 10 percentage points, the result is flagged as sampling noise and both numbers are reported.
+
+**Risks.**
+- «Никс» is ambiguous (mythology, other products). The exporter notes the top *Related queries* for each local term in `EXPORT_LOG.txt`; if they are mostly not about the brand, that brand's result is labelled unreliable.
+- «Лореаль» and «Loreal» also capture group-level and other-division searches, not only L'Oréal Paris.
+- Summing two rounded 0–100 indices adds up to ±1 point of rounding per week.

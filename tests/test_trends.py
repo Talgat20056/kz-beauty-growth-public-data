@@ -42,3 +42,50 @@ def test_pair_result_and_verdicts():
     assert pair_verdict(noisy, noisy).startswith("not testable")
     assert h1_verdict({"a": "killed", "b": "partial"}) == "partially confirmed"
     assert h1_verdict({"a": "not testable (too many zero weeks)"}) == "not testable with available data"
+
+
+# ---- Robustness check: local brand spellings (hypothesis_tree.md, drafted 2026-12-03) ----
+from src.trends import read_trends_terms, robustness_outcome, robustness_result  # noqa: E402
+
+THREE_TERMS = """Category: All categories
+
+Week,Garnier: (Kazakhstan),Гарньер + Гарнье: (Kazakhstan),мицеллярная вода: (Kazakhstan)
+2022-01-02,30,10,20
+2022-01-09,30,10,20
+2025-01-05,10,30,40
+2025-01-12,10,<1,40
+"""
+
+
+def test_reads_three_term_export_with_cyrillic_header():
+    df = read_trends_terms(THREE_TERMS, ["latin", "local", "category"])
+    assert list(df.columns) == ["date", "latin", "local", "category"]
+    assert df.local.iloc[3] == 0
+    with pytest.raises(ValueError):
+        read_trends_terms(THREE_TERMS, ["brand", "category"])     # wrong term count is refused
+
+
+def test_robustness_result_combines_spellings():
+    r = robustness_result(read_trends_terms(THREE_TERMS, ["latin", "local", "category"]))
+    assert r["r_latin_change"] == pytest.approx((10 / 40) / (30 / 20) - 1)    # latin alone: -83%
+    assert r["r_combined_2022"] == pytest.approx(40 / 20)
+    assert r["r_combined_2025"] == pytest.approx(25 / 40)                    # mean(40, 10) / 40
+    assert r["local_share_2022"] == pytest.approx(0.25)
+    assert r["local_share_2025"] == pytest.approx(15 / 25)
+    assert r["zero_share"] == 0 and r["usable"]                              # combined brand never 0
+
+
+def _res(change, usable=True, cat_ok=True):
+    return {"r_combined_change": change, "usable": usable, "category_not_shrinking": cat_ok}
+
+
+def test_robustness_outcome_rules():
+    assert robustness_outcome("partial", _res(-0.25)) == "holds"
+    assert robustness_outcome("partial", _res(-0.25, cat_ok=False)) == "weakened"
+    assert robustness_outcome("partial", _res(-0.15)) == "weakened"
+    assert robustness_outcome("partial", _res(-0.05)) == "fails"
+    assert robustness_outcome("partial", _res(0.30)) == "fails"
+    assert robustness_outcome("killed", _res(0.30)) == "kill holds"
+    assert robustness_outcome("killed", _res(-0.12)) == "conflicts"
+    assert robustness_outcome("not testable (too many zero weeks)", _res(-0.5)) == "exploratory"
+    assert robustness_outcome("partial", _res(-0.5, usable=False)) == "not testable"
