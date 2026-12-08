@@ -18,6 +18,44 @@ Full write-up: [`outputs/findings.md`](outputs/findings.md) · Deck: [`outputs/d
 
 ## How it works
 
+```mermaid
+flowchart TD
+    subgraph SRC["Public data"]
+        WB["World Bank WDI"]
+        CT["UN Comtrade<br/>HS 3304 / 3305"]
+        SK["stat.gov.kz"]
+        MF["Hand-entered figures<br/>Kaspi 20-F · PwC · L'Oréal URD"]
+        GT["Google Trends<br/>manual exports"]
+    end
+
+    subgraph PIPE["Data pipeline"]
+        ACQ["acquire.py<br/>download"]
+        CLN["clean.py<br/>tidy tables"]
+        VAL["validate.py<br/>Gate 2 checks"]
+        CLEAN[("data/clean/")]
+    end
+
+    subgraph HYP["Hypothesis tests"]
+        AN["analysis.py<br/>H1 · H2 · H3 + sensitivity"]
+        TR["trends.py<br/>H1 capture ratios"]
+        RES[("analysis_results.json")]
+    end
+
+    subgraph OUT["Outputs"]
+        CH["charts.py<br/>action-titled charts"]
+        FIND["findings.md"]
+        DECK["summary deck<br/>(v2, hand-redesigned)"]
+    end
+
+    WB & CT & SK --> ACQ --> CLN --> CLEAN
+    MF --> CLEAN
+    CLEAN --> VAL
+    GT --> TR --> AN
+    CLEAN --> AN --> RES
+    RES --> CH & FIND
+    CH & FIND --> DECK
+```
+
 ```
 docs/hypothesis_tree.md   hypotheses + confirm/kill thresholds, set BEFORE the data was pulled
 docs/data_sources.md      every source, its licence/terms check, and what it can and can't show
