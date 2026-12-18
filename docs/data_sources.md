@@ -9,7 +9,7 @@ Tags: `[data]` = taken directly from a source · `[calc]` = derived by code from
 |---|--------|--------|-----|
 | 1 | L'Oréal 2025 Universal Registration Document (URD) | ✅ approved | Cite individual figures with page links. Do not copy tables or commit the PDF |
 | 2 | Google Trends (manual CSV export) | ✅ approved | Downloaded by hand; cite "Data source: Google Trends (https://www.google.com/trends)" |
-| 3 | Kaspi.kz product pages | ❌ dropped (owner decision, 2026-11-27) | No product-level data, neither scraped nor hand-collected. See `data_gaps.md` |
+| 3 | Kaspi.kz product pages | ❌ dropped (author's decision, 2026-11-27) | No product-level data, neither scraped nor hand-collected. See `data_gaps.md` |
 | 4 | stat.gov.kz (Bureau of National Statistics) | ✅ approved | Download the official .xlsx files and cite the source |
 | 5 | Wildberries.kz | ❌ excluded | Site blocks automated access (bot challenge) |
 | 6 | World Bank World Development Indicators | ✅ approved | Macro context. Re-check the CC BY 4.0 licence when the data is downloaded |
@@ -43,7 +43,7 @@ Tags: `[data]` = taken directly from a source · `[calc]` = derived by code from
 
 ## 3. Kaspi.kz product pages: dropped
 
-robots.txt allows product pages, but no visitor terms cover the shop. The owner decided (2026-11-27) not to collect any Kaspi product-level data. Brand-level sales on Kaspi are not public, so the analysis uses category- and market-level proxies (see `hypothesis_tree.md`).
+robots.txt allows product pages, but no visitor terms cover the shop. The author decided (2026-11-27) not to collect any Kaspi product-level data. Brand-level sales on Kaspi are not public, so the analysis uses category- and market-level proxies (see `hypothesis_tree.md`).
 
 ## 4. stat.gov.kz
 
@@ -89,12 +89,12 @@ robots.txt allows product pages, but no visitor terms cover the shop. The owner 
 
 ## 9c. Mastercard Kazakhstan e-commerce study: recommend not using
 
-- **PDF:** https://www.mastercard.com/content/dam/mccom/eeu/kazakhstan/documents/20260909_KZ_eCom_CAFS_Short.pdf. HTTP 403 to automated fetch, so I could not read it myself.
+- **PDF:** https://www.mastercard.com/content/dam/mccom/eeu/kazakhstan/documents/20260909_KZ_eCom_CAFS_Short.pdf. Returns HTTP 403 to automated fetch, so its content was not reviewed for this analysis.
 - **Terms** ([Terms of Use](https://www.mastercard.com/us/en/terms-of-use.html)):
   - a licence to view, share, print or download content "for your own personal use";
   - no right to "republish, distribute, copy … prepare derivative works";
   - "You may not use automated systems … to access the Site."
-- Combined with the "Proprietary and Confidential" marking you noted, this rules it out as an analysis input.
+- The PDF is also marked "Proprietary and Confidential". Together, these rule it out as an analysis input.
 - At most, `limitations.md` can say that other published estimates of the market differ, citing a news report (e.g. [Kursiv, 14 Sep 2026](https://kz.kursiv.media/en/2026-09-14/engk-yeri-temu-purchases-in-kazakhstan-skyrocket-189-fold-in-two-years/)) and not the PDF. It is never used in a calculation.
 
 ## 9d. BusinesStat: public summaries only

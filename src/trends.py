@@ -112,7 +112,7 @@ LOCAL_TERMS = {
     "nyx": ("NYX", "Никс", "помада"),
 }
 REPLICATION_TOLERANCE = 0.10   # flag if new R_latin change differs from H1's by > 10 pts
-# Local terms whose Related queries show they are not about the brand (owner's decision, 2026-12-03,
+# Local terms whose Related queries show they are not about the brand (author's decision, 2026-12-03,
 # made before any robustness ratio was computed; see data/raw/trends/EXPORT_LOG.txt).
 EXCLUDED_LOCAL = {"nyx": "«Никс» related queries are a Twitch streamer and the New York Knicks, not the brand"}
 
