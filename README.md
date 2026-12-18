@@ -97,4 +97,8 @@ Every number is tagged **`[data]`** (taken directly from a source), **`[calc]`**
 | BusinesStat (public news summary only) | Cross-check | Paid report not used; public figures quoted with source | Hand-entered figures |
 | Google Trends (manual exports, 27 Nov and 3 Dec 2026) | H1 and its robustness check | Manual CSV export from the web UI; "Data source: Google Trends (https://www.google.com/trends)" | Derived ratios (`data/clean/derived_h1_capture.csv`, `derived_h1_robustness.csv`); raw exports git-ignored |
 
-Excluded sources and the reasons are in `docs/data_sources.md`: Kaspi product pages (owner decision), Mastercard study (personal-use terms), Wildberries (bot protection), retailer anecdotes (no method).
+Excluded sources and the reasons are in `docs/data_sources.md`: Kaspi product pages (author's decision), Mastercard study (personal-use terms), Wildberries (bot protection), retailer anecdotes (no method).
+
+## Licence
+
+Code (`src/`, `tests/`): MIT, see [`LICENSE`](LICENSE). Data and figures remain under each source's own terms listed above; the derived tables, charts, write-up and deck are shared for reference with attribution to those sources.

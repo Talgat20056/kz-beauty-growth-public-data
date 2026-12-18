@@ -181,7 +181,7 @@ def build() -> Path:
     bg(s, WHITE)
     title(s, "What public data cannot tell us yet")
     rows = [("Brand sales and shares in Kazakhstan", "Not published by any public source"),
-            ("Product-level prices, packs and reviews", "Not collected, by design (owner decision)"),
+            ("Product-level prices, packs and reviews", "Not collected, by design (author's decision)"),
             ("Beauty's share of e-commerce", "No public category split (PwC, Kaspi 20-F checked)"),
             ("Retail price tiers", "Import US$/kg is only a rough proxy"),
             ("NYX spelling check; L'Oréal Paris (H1)", "«Никс» means other things; L'Oréal Paris exploratory")]

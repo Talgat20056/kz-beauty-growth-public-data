@@ -68,5 +68,5 @@ Unit value (US$/kg) distribution across partner-years (sanity range):
 
 ## Not acquired
 
-- **Google Trends**: not collected. The approved method is a manual export from the web UI by the project owner; automated access is ruled out (robots.txt / Google ToS). H1 is therefore not testable in this run (see `data_gaps.md` G10).
+- **Google Trends**: not collected. The approved method is a manual export from the web UI by the author; automated access is ruled out (robots.txt / Google ToS). H1 is therefore not testable in this run (see `data_gaps.md` G10).
 - **stat.gov.kz CPI for personal-care goods, population by region**: not acquired in this run (no working file link verified). H2's optional second test is skipped.
